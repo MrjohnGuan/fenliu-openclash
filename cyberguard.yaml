@@ -1,575 +1,852 @@
 mixed-port: 7890
-allow-lan: false
-bind-address: '*'
-mode: rule
+allow-lan: true
+mode: Rule
 log-level: info
-external-controller: '127.0.0.1:9090'
-unified-delay: true
-tcp-concurrent: true
-dns:
-    enable: true
-    ipv6: false
-    default-nameserver: [223.5.5.5, 119.29.29.29, 114.114.114.114]
-    enhanced-mode: fake-ip
-    fake-ip-range: 198.18.0.1/16
-    use-hosts: true
-    respect-rules: true
-    proxy-server-nameserver: [223.5.5.5, 119.29.29.29, 114.114.114.114]
-    nameserver: [223.5.5.5, 119.29.29.29, 114.114.114.114]
-    fallback: [1.1.1.1, 8.8.8.8]
-    fallback-filter: { geoip: true, geoip-code: CN, geosite: [gfw], ipcidr: [240.0.0.0/4], domain: [+.google.com, +.facebook.com, +.youtube.com] }
+external-controller: :9090
 proxies:
-    - { name: '剩余流量：699.95 GB', type: vless, server: xn--download-ne4yj89e.com, port: 443, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: '', client-fingerprint: chrome, servername: cghk1.xn--download-ne4yj89e.com, network: ws, ws-opts: { path: /cghk1, headers: { Host: cghk1.xn--download-ne4yj89e.com } } }
-    - { name: '距离下次重置剩余：30 天', type: vless, server: xn--download-ne4yj89e.com, port: 443, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: '', client-fingerprint: chrome, servername: cghk1.xn--download-ne4yj89e.com, network: ws, ws-opts: { path: /cghk1, headers: { Host: cghk1.xn--download-ne4yj89e.com } } }
-    - { name: 套餐到期：2026-09-04, type: vless, server: xn--download-ne4yj89e.com, port: 443, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: '', client-fingerprint: chrome, servername: cghk1.xn--download-ne4yj89e.com, network: ws, ws-opts: { path: /cghk1, headers: { Host: cghk1.xn--download-ne4yj89e.com } } }
-    - { name: '🇭🇰香港 01 | 1X', type: vless, server: xn--download-ne4yj89e.com, port: 443, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: '', client-fingerprint: chrome, servername: cghk1.xn--download-ne4yj89e.com, network: ws, ws-opts: { path: /cghk1, headers: { Host: cghk1.xn--download-ne4yj89e.com } } }
-    - { name: '🇭🇰香港 02 | 1X', type: vless, server: xn--download-ne4yj89e.com, port: 443, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: '', client-fingerprint: chrome, servername: cghk-2.xn--download-ne4yj89e.com, network: ws, ws-opts: { path: /cghk2, headers: { Host: cghk-2.xn--download-ne4yj89e.com } } }
-    - { name: '🇺🇸美国 01 | 1X', type: vless, server: xn--download-ne4yj89e.com, port: 443, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: '', client-fingerprint: chrome, servername: cgus1.xn--download-ne4yj89e.com, network: ws, ws-opts: { path: /cgus1, headers: { Host: cgus1.xn--download-ne4yj89e.com } } }
-    - { name: '🇦🇺澳大利亚 01 | 1X', type: vless, server: xn--download-ne4yj89e.com, port: 443, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: '', client-fingerprint: chrome, servername: cgau1.xn--download-ne4yj89e.com, network: ws, ws-opts: { path: /cgau1, headers: { Host: cgau1.xn--download-ne4yj89e.com } } }
-    - { name: '🇰🇷韩国 01 | 1X', type: vless, server: xn--download-ne4yj89e.com, port: 443, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: '', client-fingerprint: chrome, servername: cgkr1.xn--download-ne4yj89e.com, network: ws, ws-opts: { path: /cgkr1, headers: { Host: cgkr1.xn--download-ne4yj89e.com } } }
-    - { name: '🇰🇷韩国 02 | 1X', type: vless, server: xn--download-ne4yj89e.com, port: 443, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: '', client-fingerprint: chrome, servername: cgkr2.xn--download-ne4yj89e.com, network: ws, ws-opts: { path: /cgkr2, headers: { Host: cgkr2.xn--download-ne4yj89e.com } } }
-    - { name: '🇩🇪德国 01 | 1X', type: vless, server: xn--download-ne4yj89e.com, port: 443, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: '', client-fingerprint: chrome, servername: cgde1.xn--download-ne4yj89e.com, network: ws, ws-opts: { path: /cgde1, headers: { Host: cgde1.xn--download-ne4yj89e.com } } }
-    - { name: '🇦🇪迪拜 01 | 1X', type: vless, server: xn--download-ne4yj89e.com, port: 443, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: '', client-fingerprint: chrome, servername: cgae-1.xn--download-ne4yj89e.com, network: ws, ws-opts: { path: /cgae1, headers: { Host: cgae-1.xn--download-ne4yj89e.com } } }
-    - { name: '🇬🇧英国 01 | 1X', type: vless, server: xn--download-ne4yj89e.com, port: 443, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: '', client-fingerprint: chrome, servername: cggb1.xn--download-ne4yj89e.com, network: ws, ws-opts: { path: /cggb1, headers: { Host: cggb1.xn--download-ne4yj89e.com } } }
-    - { name: '🇮🇳印度 01 | 1X', type: vless, server: xn--download-ne4yj89e.com, port: 443, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: '', client-fingerprint: chrome, servername: cgin1.xn--download-ne4yj89e.com, network: ws, ws-opts: { path: /cgin1, headers: { Host: cgin1.xn--download-ne4yj89e.com } } }
-    - { name: '🇸🇬新加坡 01 | 1X', type: vless, server: xn--download-ne4yj89e.com, port: 443, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: '', client-fingerprint: chrome, servername: cgsg-1.xn--download-ne4yj89e.com, network: ws, ws-opts: { path: /cgsg1, headers: { Host: cgsg-1.xn--download-ne4yj89e.com } } }
-    - { name: '🇯🇵日本 01 | 1X', type: vless, server: xn--download-ne4yj89e.com, port: 443, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: '', client-fingerprint: chrome, servername: cgjp1.xn--download-ne4yj89e.com, network: ws, ws-opts: { path: /cgjp1, headers: { Host: cgjp1.xn--download-ne4yj89e.com } } }
-    - { name: '🇺🇸美国 01 | IEPL 1.7X | CM', type: vless, server: xmixx.cyberguard.games, port: 37000, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: xtls-rprx-vision, client-fingerprint: chrome, servername: updates.cdn-apple.com, reality-opts: { public-key: Hvq7_u1MMs_36hNrvv7blP7iSM8LDDc89O-vUOe7Ylo, short-id: 3fbac59e } }
-    - { name: '🇦🇺澳大利亚 01 | IEPL 1.7X | CM', type: vless, server: xmixx.cyberguard.games, port: 37000, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: xtls-rprx-vision, client-fingerprint: chrome, servername: iosapps.itunes.apple.com, reality-opts: { public-key: b_d9Th2sYPAM9VgMZ094oIeNIuUpcTA7ocDDDZdHImA, short-id: 790178d9 } }
-    - { name: '🇰🇷韩国 01 | IEPL 1.7X | CM', type: vless, server: xmixx.cyberguard.games, port: 37000, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: xtls-rprx-vision, client-fingerprint: chrome, servername: osxapps.itunes.apple.com, reality-opts: { public-key: yYOE5Rk92Y9IK5ysV14i3NX29n5oj-kJLzMDs2nzV3Y, short-id: a6b457ee } }
-    - { name: '🇩🇪德国 01 | IEPL 1.7X | CM', type: vless, server: xmixx.cyberguard.games, port: 37000, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: xtls-rprx-vision, client-fingerprint: chrome, servername: de43fa073e68de.biliimg.com, reality-opts: { public-key: LRuaFspkM_ogrrpQVPyHf-BE2bNFmwQk6QaqUCI7nBw, short-id: 2ae44c71 } }
-    - { name: '🇦🇪迪拜 01 | IEPL 1.7X | CM', type: vless, server: xmixx.cyberguard.games, port: 37000, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: xtls-rprx-vision, client-fingerprint: chrome, servername: www.apple.com.cn, reality-opts: { public-key: GGaC1SFyvnzI7Y8-sWc732yrchCxAe5dITxTdM5YSBM, short-id: 84be2fbf } }
-    - { name: '🇬🇧英国 01 | IEPL 1.7X | CM', type: vless, server: xmixx.cyberguard.games, port: 37000, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: xtls-rprx-vision, client-fingerprint: chrome, servername: gb43fa073e68de.biliimg.com, reality-opts: { public-key: co6hD0--O67ZNfwspsEQwYwT-mcEvtAk6oAs4Q8o4XE, short-id: dcd73052 } }
-    - { name: '🇮🇳印度 01 | IEPL 1X | CM', type: vless, server: xmixx.cyberguard.games, port: 37000, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: xtls-rprx-vision, client-fingerprint: chrome, servername: inb3dd57b0b81c.biliimg.com, reality-opts: { public-key: zeRlOg05eKkzbyFkPMemCyqVogu5mWYy8TQeMndQgA0, short-id: '94667482' } }
-    - { name: '🇮🇳印度 02 | IEPL 1X | CM', type: vless, server: xmixx.cyberguard.games, port: 37000, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: xtls-rprx-vision, client-fingerprint: chrome, servername: inb3dd57b0b81c.biliimg.com, reality-opts: { public-key: zeRlOg05eKkzbyFkPMemCyqVogu5mWYy8TQeMndQgA0, short-id: '94667482' } }
-    - { name: '🇮🇳印度 03 | IEPL 1X | CM', type: vless, server: xmixx.cyberguard.games, port: 37000, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: xtls-rprx-vision, client-fingerprint: chrome, servername: inb3dd57b0b81c.biliimg.com, reality-opts: { public-key: zeRlOg05eKkzbyFkPMemCyqVogu5mWYy8TQeMndQgA0, short-id: '94667482' } }
-    - { name: '🇭🇰香港 02 | IEPL + UDP 3.1X | CM', type: vless, server: xmixx.cyberguard.games, port: 37000, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: xtls-rprx-vision, client-fingerprint: chrome, servername: hkd6b6cb70958701.biliimg.com, reality-opts: { public-key: tGn1hxCzV9Za2zImoInnXPk0g9sMA0rflkexwN22bXI, short-id: f29882d3 } }
-    - { name: '🇭🇰香港 03 | IEPL + UDP 3.1X | CM', type: vless, server: xmixx.cyberguard.games, port: 37000, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: xtls-rprx-vision, client-fingerprint: chrome, servername: hkd6b6cb70958701.biliimg.com, reality-opts: { public-key: tGn1hxCzV9Za2zImoInnXPk0g9sMA0rflkexwN22bXI, short-id: f29882d3 } }
-    - { name: '🇸🇬新加坡 01 | IEPL + UDP 3.1X | CM', type: vless, server: xmixx.cyberguard.games, port: 37000, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: xtls-rprx-vision, client-fingerprint: chrome, servername: sgd6b6cb70958701.biliimg.com, reality-opts: { public-key: yjHT9ERUz0-S8CCyUjnbfpxA8EaYdZuJNzFT3rf2S0M, short-id: '20793367' } }
-    - { name: '🇸🇬新加坡 02 | IEPL + UDP 3.1X | CM', type: vless, server: xmixx.cyberguard.games, port: 37000, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: xtls-rprx-vision, client-fingerprint: chrome, servername: sgd6b6cb70958701.biliimg.com, reality-opts: { public-key: yjHT9ERUz0-S8CCyUjnbfpxA8EaYdZuJNzFT3rf2S0M, short-id: '20793367' } }
-    - { name: '🇯🇵日本 01 | IEPL + UDP 1.7X | CM', type: vless, server: xmixx.cyberguard.games, port: 37000, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: xtls-rprx-vision, client-fingerprint: chrome, servername: jpd6b6cb70958701.biliimg.com, reality-opts: { public-key: wErZVMfXaR1PM725CnOACWfGOipYK_mQda1s56CFVzE, short-id: 89c54359 } }
-    - { name: '🇯🇵日本 02 | IEPL + UDP 3X | CM', type: vless, server: xmixx.cyberguard.games, port: 37000, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: xtls-rprx-vision, client-fingerprint: chrome, servername: jpd6b6cb70958701.biliimg.com, reality-opts: { public-key: wErZVMfXaR1PM725CnOACWfGOipYK_mQda1s56CFVzE, short-id: 89c54359 } }
-    - { name: '🇭🇰香港 01 | 1X | CMI 01', type: vless, server: ch-jp2.599789.xyz, port: 43229, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: '', client-fingerprint: chrome, servername: cghk1.xn--download-ne4yj89e.com, network: ws, ws-opts: { path: /cghk1, headers: { Host: cghk1.xn--download-ne4yj89e.com } } }
-    - { name: '🇭🇰香港 01 | 1X | CMI 02', type: vless, server: ch-jp2.599789.xyz, port: 26273, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: '', client-fingerprint: chrome, servername: cghk1.xn--download-ne4yj89e.com, network: ws, ws-opts: { path: /cghk1, headers: { Host: cghk1.xn--download-ne4yj89e.com } } }
-    - { name: '🇺🇸美国 01 | 1X | CMI 01', type: vless, server: ch-jp2.599789.xyz, port: 46346, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: '', client-fingerprint: chrome, servername: cgus1.xn--download-ne4yj89e.com, network: ws, ws-opts: { path: /cgus1, headers: { Host: cgus1.xn--download-ne4yj89e.com } } }
+  - { name: '🇭🇰香港 01 | 1X', type: vless, server: xn--download-ne4yj89e.com, port: 443, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: '', client-fingerprint: chrome, servername: cghk1.xn--download-ne4yj89e.com, network: ws, ws-opts: { path: /cghk1, headers: { Host: cghk1.xn--download-ne4yj89e.com } } }
+  - { name: '🇭🇰香港 02 | 1X', type: vless, server: xn--download-ne4yj89e.com, port: 443, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: '', client-fingerprint: chrome, servername: cghk-2.xn--download-ne4yj89e.com, network: ws, ws-opts: { path: /cghk2, headers: { Host: cghk-2.xn--download-ne4yj89e.com } } }
+  - { name: '🇺🇸美国 01 | 1X', type: vless, server: xn--download-ne4yj89e.com, port: 443, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: '', client-fingerprint: chrome, servername: cgus1.xn--download-ne4yj89e.com, network: ws, ws-opts: { path: /cgus1, headers: { Host: cgus1.xn--download-ne4yj89e.com } } }
+  - { name: '🇦🇺澳大利亚 01 | 1X', type: vless, server: xn--download-ne4yj89e.com, port: 443, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: '', client-fingerprint: chrome, servername: cgau1.xn--download-ne4yj89e.com, network: ws, ws-opts: { path: /cgau1, headers: { Host: cgau1.xn--download-ne4yj89e.com } } }
+  - { name: '🇰🇷韩国 01 | 1X', type: vless, server: xn--download-ne4yj89e.com, port: 443, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: '', client-fingerprint: chrome, servername: cgkr1.xn--download-ne4yj89e.com, network: ws, ws-opts: { path: /cgkr1, headers: { Host: cgkr1.xn--download-ne4yj89e.com } } }
+  - { name: '🇰🇷韩国 02 | 1X', type: vless, server: xn--download-ne4yj89e.com, port: 443, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: '', client-fingerprint: chrome, servername: cgkr2.xn--download-ne4yj89e.com, network: ws, ws-opts: { path: /cgkr2, headers: { Host: cgkr2.xn--download-ne4yj89e.com } } }
+  - { name: '🇩🇪德国 01 | 1X', type: vless, server: xn--download-ne4yj89e.com, port: 443, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: '', client-fingerprint: chrome, servername: cgde1.xn--download-ne4yj89e.com, network: ws, ws-opts: { path: /cgde1, headers: { Host: cgde1.xn--download-ne4yj89e.com } } }
+  - { name: '🇦🇪迪拜 01 | 1X', type: vless, server: xn--download-ne4yj89e.com, port: 443, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: '', client-fingerprint: chrome, servername: cgae-1.xn--download-ne4yj89e.com, network: ws, ws-opts: { path: /cgae1, headers: { Host: cgae-1.xn--download-ne4yj89e.com } } }
+  - { name: '🇬🇧英国 01 | 1X', type: vless, server: xn--download-ne4yj89e.com, port: 443, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: '', client-fingerprint: chrome, servername: cggb1.xn--download-ne4yj89e.com, network: ws, ws-opts: { path: /cggb1, headers: { Host: cggb1.xn--download-ne4yj89e.com } } }
+  - { name: '🇮🇳印度 01 | 1X', type: vless, server: xn--download-ne4yj89e.com, port: 443, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: '', client-fingerprint: chrome, servername: cgin1.xn--download-ne4yj89e.com, network: ws, ws-opts: { path: /cgin1, headers: { Host: cgin1.xn--download-ne4yj89e.com } } }
+  - { name: '🇸🇬新加坡 01 | 1X', type: vless, server: xn--download-ne4yj89e.com, port: 443, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: '', client-fingerprint: chrome, servername: cgsg-1.xn--download-ne4yj89e.com, network: ws, ws-opts: { path: /cgsg1, headers: { Host: cgsg-1.xn--download-ne4yj89e.com } } }
+  - { name: '🇯🇵日本 01 | 1X', type: vless, server: xn--download-ne4yj89e.com, port: 443, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: '', client-fingerprint: chrome, servername: cgjp1.xn--download-ne4yj89e.com, network: ws, ws-opts: { path: /cgjp1, headers: { Host: cgjp1.xn--download-ne4yj89e.com } } }
+  - { name: '🇺🇸美国 01 | IEPL 1.7X | CM', type: vless, server: xmixx.cyberguard.games, port: 37000, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: xtls-rprx-vision, client-fingerprint: chrome, servername: updates.cdn-apple.com, reality-opts: { public-key: Hvq7_u1MMs_36hNrvv7blP7iSM8LDDc89O-vUOe7Ylo, short-id: 3fbac59e } }
+  - { name: '🇦🇺澳大利亚 01 | IEPL 1.7X | CM', type: vless, server: xmixx.cyberguard.games, port: 37000, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: xtls-rprx-vision, client-fingerprint: chrome, servername: iosapps.itunes.apple.com, reality-opts: { public-key: b_d9Th2sYPAM9VgMZ094oIeNIuUpcTA7ocDDDZdHImA, short-id: 790178d9 } }
+  - { name: '🇰🇷韩国 01 | IEPL 1.7X | CM', type: vless, server: xmixx.cyberguard.games, port: 37000, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: xtls-rprx-vision, client-fingerprint: chrome, servername: osxapps.itunes.apple.com, reality-opts: { public-key: yYOE5Rk92Y9IK5ysV14i3NX29n5oj-kJLzMDs2nzV3Y, short-id: a6b457ee } }
+  - { name: '🇩🇪德国 01 | IEPL 1.7X | CM', type: vless, server: xmixx.cyberguard.games, port: 37000, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: xtls-rprx-vision, client-fingerprint: chrome, servername: de43fa073e68de.biliimg.com, reality-opts: { public-key: LRuaFspkM_ogrrpQVPyHf-BE2bNFmwQk6QaqUCI7nBw, short-id: 2ae44c71 } }
+  - { name: '🇦🇪迪拜 01 | IEPL 1.7X | CM', type: vless, server: xmixx.cyberguard.games, port: 37000, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: xtls-rprx-vision, client-fingerprint: chrome, servername: www.apple.com.cn, reality-opts: { public-key: GGaC1SFyvnzI7Y8-sWc732yrchCxAe5dITxTdM5YSBM, short-id: 84be2fbf } }
+  - { name: '🇬🇧英国 01 | IEPL 1.7X | CM', type: vless, server: xmixx.cyberguard.games, port: 37000, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: xtls-rprx-vision, client-fingerprint: chrome, servername: gb43fa073e68de.biliimg.com, reality-opts: { public-key: co6hD0--O67ZNfwspsEQwYwT-mcEvtAk6oAs4Q8o4XE, short-id: dcd73052 } }
+  - { name: '🇮🇳印度 01 | IEPL 1X | CM', type: vless, server: xmixx.cyberguard.games, port: 37000, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: xtls-rprx-vision, client-fingerprint: chrome, servername: inb3dd57b0b81c.biliimg.com, reality-opts: { public-key: zeRlOg05eKkzbyFkPMemCyqVogu5mWYy8TQeMndQgA0, short-id: '94667482' } }
+  - { name: '🇮🇳印度 02 | IEPL 1X | CM', type: vless, server: xmixx.cyberguard.games, port: 37000, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: xtls-rprx-vision, client-fingerprint: chrome, servername: inb3dd57b0b81c.biliimg.com, reality-opts: { public-key: zeRlOg05eKkzbyFkPMemCyqVogu5mWYy8TQeMndQgA0, short-id: '94667482' } }
+  - { name: '🇮🇳印度 03 | IEPL 1X | CM', type: vless, server: xmixx.cyberguard.games, port: 37000, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: xtls-rprx-vision, client-fingerprint: chrome, servername: inb3dd57b0b81c.biliimg.com, reality-opts: { public-key: zeRlOg05eKkzbyFkPMemCyqVogu5mWYy8TQeMndQgA0, short-id: '94667482' } }
+  - { name: '🇭🇰香港 02 | IEPL + UDP 3.1X | CM', type: vless, server: xmixx.cyberguard.games, port: 37000, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: xtls-rprx-vision, client-fingerprint: chrome, servername: hkd6b6cb70958701.biliimg.com, reality-opts: { public-key: tGn1hxCzV9Za2zImoInnXPk0g9sMA0rflkexwN22bXI, short-id: f29882d3 } }
+  - { name: '🇭🇰香港 03 | IEPL + UDP 3.1X | CM', type: vless, server: xmixx.cyberguard.games, port: 37000, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: xtls-rprx-vision, client-fingerprint: chrome, servername: hkd6b6cb70958701.biliimg.com, reality-opts: { public-key: tGn1hxCzV9Za2zImoInnXPk0g9sMA0rflkexwN22bXI, short-id: f29882d3 } }
+  - { name: '🇸🇬新加坡 01 | IEPL + UDP 3.1X | CM', type: vless, server: xmixx.cyberguard.games, port: 37000, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: xtls-rprx-vision, client-fingerprint: chrome, servername: sgd6b6cb70958701.biliimg.com, reality-opts: { public-key: yjHT9ERUz0-S8CCyUjnbfpxA8EaYdZuJNzFT3rf2S0M, short-id: '20793367' } }
+  - { name: '🇸🇬新加坡 02 | IEPL + UDP 3.1X | CM', type: vless, server: xmixx.cyberguard.games, port: 37000, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: xtls-rprx-vision, client-fingerprint: chrome, servername: sgd6b6cb70958701.biliimg.com, reality-opts: { public-key: yjHT9ERUz0-S8CCyUjnbfpxA8EaYdZuJNzFT3rf2S0M, short-id: '20793367' } }
+  - { name: '🇯🇵日本 01 | IEPL + UDP 1.7X | CM', type: vless, server: xmixx.cyberguard.games, port: 37000, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: xtls-rprx-vision, client-fingerprint: chrome, servername: jpd6b6cb70958701.biliimg.com, reality-opts: { public-key: wErZVMfXaR1PM725CnOACWfGOipYK_mQda1s56CFVzE, short-id: 89c54359 } }
+  - { name: '🇯🇵日本 02 | IEPL + UDP 3X | CM', type: vless, server: xmixx.cyberguard.games, port: 37000, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: xtls-rprx-vision, client-fingerprint: chrome, servername: jpd6b6cb70958701.biliimg.com, reality-opts: { public-key: wErZVMfXaR1PM725CnOACWfGOipYK_mQda1s56CFVzE, short-id: 89c54359 } }
+  - { name: '🇭🇰香港 01 | 1X | CMI 01', type: vless, server: ch-jp2.599789.xyz, port: 43229, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: '', client-fingerprint: chrome, servername: cghk1.xn--download-ne4yj89e.com, network: ws, ws-opts: { path: /cghk1, headers: { Host: cghk1.xn--download-ne4yj89e.com } } }
+  - { name: '🇭🇰香港 01 | 1X | CMI 02', type: vless, server: ch-jp2.599789.xyz, port: 26273, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: '', client-fingerprint: chrome, servername: cghk1.xn--download-ne4yj89e.com, network: ws, ws-opts: { path: /cghk1, headers: { Host: cghk1.xn--download-ne4yj89e.com } } }
+  - { name: '🇺🇸美国 01 | 1X | CMI 01', type: vless, server: ch-jp2.599789.xyz, port: 46346, uuid: c35c938e-56b3-4c81-95fd-59a8a970644b, udp: true, tls: true, skip-cert-verify: false, flow: '', client-fingerprint: chrome, servername: cgus1.xn--download-ne4yj89e.com, network: ws, ws-opts: { path: /cgus1, headers: { Host: cgus1.xn--download-ne4yj89e.com } } }
 proxy-groups:
-    - { name: CyberGuard, type: select, proxies: [自动选择, 故障转移, '剩余流量：699.95 GB', '距离下次重置剩余：30 天', 套餐到期：2026-09-04, '🇭🇰香港 01 | 1X', '🇭🇰香港 02 | 1X', '🇺🇸美国 01 | 1X', '🇦🇺澳大利亚 01 | 1X', '🇰🇷韩国 01 | 1X', '🇰🇷韩国 02 | 1X', '🇩🇪德国 01 | 1X', '🇦🇪迪拜 01 | 1X', '🇬🇧英国 01 | 1X', '🇮🇳印度 01 | 1X', '🇸🇬新加坡 01 | 1X', '🇯🇵日本 01 | 1X', '🇺🇸美国 01 | IEPL 1.7X | CM', '🇦🇺澳大利亚 01 | IEPL 1.7X | CM', '🇰🇷韩国 01 | IEPL 1.7X | CM', '🇩🇪德国 01 | IEPL 1.7X | CM', '🇦🇪迪拜 01 | IEPL 1.7X | CM', '🇬🇧英国 01 | IEPL 1.7X | CM', '🇮🇳印度 01 | IEPL 1X | CM', '🇮🇳印度 02 | IEPL 1X | CM', '🇮🇳印度 03 | IEPL 1X | CM', '🇭🇰香港 02 | IEPL + UDP 3.1X | CM', '🇭🇰香港 03 | IEPL + UDP 3.1X | CM', '🇸🇬新加坡 01 | IEPL + UDP 3.1X | CM', '🇸🇬新加坡 02 | IEPL + UDP 3.1X | CM', '🇯🇵日本 01 | IEPL + UDP 1.7X | CM', '🇯🇵日本 02 | IEPL + UDP 3X | CM', '🇭🇰香港 01 | 1X | CMI 01', '🇭🇰香港 01 | 1X | CMI 02', '🇺🇸美国 01 | 1X | CMI 01'] }
-    - { name: 自动选择, type: url-test, proxies: ['剩余流量：699.95 GB', '距离下次重置剩余：30 天', 套餐到期：2026-09-04, '🇭🇰香港 01 | 1X', '🇭🇰香港 02 | 1X', '🇺🇸美国 01 | 1X', '🇦🇺澳大利亚 01 | 1X', '🇰🇷韩国 01 | 1X', '🇰🇷韩国 02 | 1X', '🇩🇪德国 01 | 1X', '🇦🇪迪拜 01 | 1X', '🇬🇧英国 01 | 1X', '🇮🇳印度 01 | 1X', '🇸🇬新加坡 01 | 1X', '🇯🇵日本 01 | 1X', '🇺🇸美国 01 | IEPL 1.7X | CM', '🇦🇺澳大利亚 01 | IEPL 1.7X | CM', '🇰🇷韩国 01 | IEPL 1.7X | CM', '🇩🇪德国 01 | IEPL 1.7X | CM', '🇦🇪迪拜 01 | IEPL 1.7X | CM', '🇬🇧英国 01 | IEPL 1.7X | CM', '🇮🇳印度 01 | IEPL 1X | CM', '🇮🇳印度 02 | IEPL 1X | CM', '🇮🇳印度 03 | IEPL 1X | CM', '🇭🇰香港 02 | IEPL + UDP 3.1X | CM', '🇭🇰香港 03 | IEPL + UDP 3.1X | CM', '🇸🇬新加坡 01 | IEPL + UDP 3.1X | CM', '🇸🇬新加坡 02 | IEPL + UDP 3.1X | CM', '🇯🇵日本 01 | IEPL + UDP 1.7X | CM', '🇯🇵日本 02 | IEPL + UDP 3X | CM', '🇭🇰香港 01 | 1X | CMI 01', '🇭🇰香港 01 | 1X | CMI 02', '🇺🇸美国 01 | 1X | CMI 01'], url: 'http://www.gstatic.com/generate_204', interval: 86400 }
-    - { name: 故障转移, type: fallback, proxies: ['剩余流量：699.95 GB', '距离下次重置剩余：30 天', 套餐到期：2026-09-04, '🇭🇰香港 01 | 1X', '🇭🇰香港 02 | 1X', '🇺🇸美国 01 | 1X', '🇦🇺澳大利亚 01 | 1X', '🇰🇷韩国 01 | 1X', '🇰🇷韩国 02 | 1X', '🇩🇪德国 01 | 1X', '🇦🇪迪拜 01 | 1X', '🇬🇧英国 01 | 1X', '🇮🇳印度 01 | 1X', '🇸🇬新加坡 01 | 1X', '🇯🇵日本 01 | 1X', '🇺🇸美国 01 | IEPL 1.7X | CM', '🇦🇺澳大利亚 01 | IEPL 1.7X | CM', '🇰🇷韩国 01 | IEPL 1.7X | CM', '🇩🇪德国 01 | IEPL 1.7X | CM', '🇦🇪迪拜 01 | IEPL 1.7X | CM', '🇬🇧英国 01 | IEPL 1.7X | CM', '🇮🇳印度 01 | IEPL 1X | CM', '🇮🇳印度 02 | IEPL 1X | CM', '🇮🇳印度 03 | IEPL 1X | CM', '🇭🇰香港 02 | IEPL + UDP 3.1X | CM', '🇭🇰香港 03 | IEPL + UDP 3.1X | CM', '🇸🇬新加坡 01 | IEPL + UDP 3.1X | CM', '🇸🇬新加坡 02 | IEPL + UDP 3.1X | CM', '🇯🇵日本 01 | IEPL + UDP 1.7X | CM', '🇯🇵日本 02 | IEPL + UDP 3X | CM', '🇭🇰香港 01 | 1X | CMI 01', '🇭🇰香港 01 | 1X | CMI 02', '🇺🇸美国 01 | 1X | CMI 01'], url: 'http://www.gstatic.com/generate_204', interval: 7200 }
+  - name: 📦 Notion
+    type: select
+    proxies:
+      - 🇭🇰 HK
+      - 🇹🇼 TW
+      - 🇯🇵 JP
+      - 🇸🇬 SG
+      - 🇺🇸 US
+      - 🧊 冷门节点
+      - 🧭 手动选择
+      - ♻️ 自动选择
+      - DIRECT
+      - 🌐 Default
+  - name: 🍎 Apple
+    type: select
+    proxies:
+      - 🇭🇰 HK
+      - 🇹🇼 TW
+      - 🇯🇵 JP
+      - 🇸🇬 SG
+      - 🇺🇸 US
+      - 🧊 冷门节点
+      - 🧭 手动选择
+      - ♻️ 自动选择
+      - DIRECT
+      - 🌐 Default
+  - name: 🤖 ChatGPT
+    type: select
+    proxies:
+      - 🇭🇰 HK
+      - 🇹🇼 TW
+      - 🇯🇵 JP
+      - 🇸🇬 SG
+      - 🇺🇸 US
+      - 🧊 冷门节点
+      - 🧭 手动选择
+      - ♻️ 自动选择
+      - 🌐 Default
+  - name: 🧠 AI
+    type: select
+    proxies:
+      - 🇭🇰 HK
+      - 🇹🇼 TW
+      - 🇯🇵 JP
+      - 🇸🇬 SG
+      - 🇺🇸 US
+      - 🧊 冷门节点
+      - 🧭 手动选择
+      - ♻️ 自动选择
+      - 🌐 Default
+  - name: 📨 Telegram
+    type: select
+    proxies:
+      - 🇭🇰 HK
+      - 🇹🇼 TW
+      - 🇯🇵 JP
+      - 🇸🇬 SG
+      - 🇺🇸 US
+      - 🧊 冷门节点
+      - 🧭 手动选择
+      - ♻️ 自动选择
+      - 🌐 Default
+  - name: 📞 即时通讯
+    type: select
+    proxies:
+      - 🇭🇰 HK
+      - 🇹🇼 TW
+      - 🇯🇵 JP
+      - 🇸🇬 SG
+      - 🇺🇸 US
+      - 🧊 冷门节点
+      - 🧭 手动选择
+      - ♻️ 自动选择
+      - 🌐 Default
+  - name: 💬 社交媒体
+    type: select
+    proxies:
+      - 🇭🇰 HK
+      - 🇹🇼 TW
+      - 🇯🇵 JP
+      - 🇸🇬 SG
+      - 🇺🇸 US
+      - 🧊 冷门节点
+      - 🧭 手动选择
+      - ♻️ 自动选择
+      - 🌐 Default
+  - name: ↔️ teamviewer
+    type: select
+    proxies:
+      - 🇭🇰 HK
+      - 🇹🇼 TW
+      - 🇯🇵 JP
+      - 🇸🇬 SG
+      - 🇺🇸 US
+      - 🧊 冷门节点
+      - 🧭 手动选择
+      - ♻️ 自动选择
+      - 🌐 Default
+  - name: 🎬 YouTube
+    type: select
+    proxies:
+      - 🇭🇰 HK
+      - 🇹🇼 TW
+      - 🇯🇵 JP
+      - 🇸🇬 SG
+      - 🇺🇸 US
+      - 🧊 冷门节点
+      - 🧭 手动选择
+      - ♻️ 自动选择
+      - 🌐 Default
+  - name: 🎥 Netflix
+    type: select
+    proxies:
+      - 🇭🇰 HK
+      - 🇹🇼 TW
+      - 🇯🇵 JP
+      - 🇸🇬 SG
+      - 🇺🇸 US
+      - 🧊 冷门节点
+      - 🧭 手动选择
+      - ♻️ 自动选择
+      - 🌐 Default
+  - name: 🎵 TikTok
+    type: select
+    proxies:
+      - 🇭🇰 HK
+      - 🇹🇼 TW
+      - 🇯🇵 JP
+      - 🇸🇬 SG
+      - 🇺🇸 US
+      - 🧊 冷门节点
+      - 🧭 手动选择
+      - ♻️ 自动选择
+      - 🌐 Default
+  - name: 📸 Instagram
+    type: select
+    proxies:
+      - 🇭🇰 HK
+      - 🇹🇼 TW
+      - 🇯🇵 JP
+      - 🇸🇬 SG
+      - 🇺🇸 US
+      - 🧊 冷门节点
+      - 🧭 手动选择
+      - ♻️ 自动选择
+      - 🌐 Default
+  - name: 🐦 X
+    type: select
+    proxies:
+      - 🇭🇰 HK
+      - 🇹🇼 TW
+      - 🇯🇵 JP
+      - 🇸🇬 SG
+      - 🇺🇸 US
+      - 🧊 冷门节点
+      - 🧭 手动选择
+      - ♻️ 自动选择
+      - 🌐 Default
+  - name: 🧑‍💻 GitHub
+    type: select
+    proxies:
+      - 🇭🇰 HK
+      - 🇹🇼 TW
+      - 🇯🇵 JP
+      - 🇸🇬 SG
+      - 🇺🇸 US
+      - 🧊 冷门节点
+      - 🧭 手动选择
+      - ♻️ 自动选择
+      - 🌐 Default
+  - name: 🚝 测速工具
+    type: select
+    proxies:
+      - DIRECT
+      - 🇭🇰 HK
+      - 🇹🇼 TW
+      - 🇯🇵 JP
+      - 🇸🇬 SG
+      - 🇺🇸 US
+      - 🧊 冷门节点
+      - 🧭 手动选择
+      - ♻️ 自动选择
+      - 🌐 Default
+  - name: 🎮 Steam
+    type: select
+    proxies:
+      - DIRECT
+      - 🇭🇰 HK
+      - 🇹🇼 TW
+      - 🇯🇵 JP
+      - 🇸🇬 SG
+      - 🇺🇸 US
+      - 🧊 冷门节点
+      - 🧭 手动选择
+      - ♻️ 自动选择
+      - 🌐 Default
+  - name: 🟦 OKX
+    type: select
+    proxies:
+      - 🇭🇰 HK
+      - 🇹🇼 TW
+      - 🇯🇵 JP
+      - 🇸🇬 SG
+      - 🇺🇸 US
+      - 🧊 冷门节点
+      - DIRECT
+      - 🧭 手动选择
+      - ♻️ 自动选择
+      - 🌐 Default
+  - name: 🟨 Binance
+    type: select
+    proxies:
+      - 🇭🇰 HK
+      - 🇹🇼 TW
+      - 🇯🇵 JP
+      - 🇸🇬 SG
+      - 🇺🇸 US
+      - 🧊 冷门节点
+      - 🧭 手动选择
+      - ♻️ 自动选择
+      - DIRECT
+      - 🌐 Default
+  - name: 🟪 Bybit
+    type: select
+    proxies:
+      - 🇭🇰 HK
+      - 🇹🇼 TW
+      - 🇯🇵 JP
+      - 🇸🇬 SG
+      - 🇺🇸 US
+      - 🧊 冷门节点
+      - 🧭 手动选择
+      - ♻️ 自动选择
+      - DIRECT
+      - 🌐 Default
+  - name: 🟥 Adobe
+    type: select
+    proxies:
+      - 🇭🇰 HK
+      - 🇹🇼 TW
+      - 🇯🇵 JP
+      - 🇸🇬 SG
+      - 🇺🇸 US
+      - 🧊 冷门节点
+      - 🧭 手动选择
+      - ♻️ 自动选择
+      - DIRECT
+      - REJECT
+      - 🌐 Default
+  - name: 🔎 Google
+    type: select
+    proxies:
+      - 🇭🇰 HK
+      - 🇹🇼 TW
+      - 🇯🇵 JP
+      - 🇸🇬 SG
+      - 🇺🇸 US
+      - 🧊 冷门节点
+      - 🧭 手动选择
+      - ♻️ 自动选择
+      - 🌐 Default
+  - name: ☁️ cloudflare
+    type: select
+    proxies:
+      - 🇭🇰 HK
+      - 🇹🇼 TW
+      - 🇯🇵 JP
+      - 🇸🇬 SG
+      - 🇺🇸 US
+      - 🧊 冷门节点
+      - 🧭 手动选择
+      - ♻️ 自动选择
+      - 🌐 Default
+  - name: 🪟 Microsoft
+    type: select
+    proxies:
+      - DIRECT
+      - 🇭🇰 HK
+      - 🇹🇼 TW
+      - 🇯🇵 JP
+      - 🇸🇬 SG
+      - 🇺🇸 US
+      - 🧊 冷门节点
+      - ♻️ 自动选择
+      - 🧭 手动选择
+      - 🌐 Default
+  - name: 🚀 手动选择
+    type: select
+    proxies:
+      - ♻️ 自动选择
+      - 🇭🇰 HK
+      - 🇹🇼 TW
+      - 🇯🇵 JP
+      - 🇸🇬 SG
+      - 🇺🇸 US
+      - 🧊 冷门节点
+      - 🧭 手动选择
+      - DIRECT
+  - name: 🌐 Default
+    type: select
+    proxies:
+      - 🇭🇰 HK
+      - 🇹🇼 TW
+      - 🇯🇵 JP
+      - 🇸🇬 SG
+      - 🇺🇸 US
+      - 🧊 冷门节点
+      - ♻️ 自动选择
+      - 🧭 手动选择
+      - DIRECT
+  - name: 🐟 漏网之鱼
+    type: select
+    proxies:
+      - 🌐 Default
+      - DIRECT
+      - ♻️ 自动选择
+      - 🧊 冷门节点
+      - 🧭 手动选择
+      - 🚀 手动选择
+  - name: 🔀 非标端口
+    type: select
+    proxies:
+      - 🐟 遵循规则
+      - DIRECT
+  - name: 🐟 遵循规则
+    type: select
+    proxies:
+      - 🐟 漏网之鱼
+  - name: 🧭 手动选择
+    type: select
+    proxies:
+      - '剩余流量：699.95 GB'
+      - '距离下次重置剩余：30 天'
+      - 套餐到期：2026-09-04
+      - '🇭🇰香港 01 | 1X'
+      - '🇭🇰香港 02 | 1X'
+      - '🇺🇸美国 01 | 1X'
+      - '🇦🇺澳大利亚 01 | 1X'
+      - '🇰🇷韩国 01 | 1X'
+      - '🇰🇷韩国 02 | 1X'
+      - '🇩🇪德国 01 | 1X'
+      - '🇦🇪迪拜 01 | 1X'
+      - '🇬🇧英国 01 | 1X'
+      - '🇮🇳印度 01 | 1X'
+      - '🇸🇬新加坡 01 | 1X'
+      - '🇯🇵日本 01 | 1X'
+      - '🇺🇸美国 01 | IEPL 1.7X | CM'
+      - '🇦🇺澳大利亚 01 | IEPL 1.7X | CM'
+      - '🇰🇷韩国 01 | IEPL 1.7X | CM'
+      - '🇩🇪德国 01 | IEPL 1.7X | CM'
+      - '🇦🇪迪拜 01 | IEPL 1.7X | CM'
+      - '🇬🇧英国 01 | IEPL 1.7X | CM'
+      - '🇮🇳印度 01 | IEPL 1X | CM'
+      - '🇮🇳印度 02 | IEPL 1X | CM'
+      - '🇮🇳印度 03 | IEPL 1X | CM'
+      - '🇭🇰香港 02 | IEPL + UDP 3.1X | CM'
+      - '🇭🇰香港 03 | IEPL + UDP 3.1X | CM'
+      - '🇸🇬新加坡 01 | IEPL + UDP 3.1X | CM'
+      - '🇸🇬新加坡 02 | IEPL + UDP 3.1X | CM'
+      - '🇯🇵日本 01 | IEPL + UDP 1.7X | CM'
+      - '🇯🇵日本 02 | IEPL + UDP 3X | CM'
+      - '🇭🇰香港 01 | 1X | CMI 01'
+      - '🇭🇰香港 01 | 1X | CMI 02'
+      - '🇺🇸美国 01 | 1X | CMI 01'
+  - name: ♻️ 自动选择
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    proxies:
+      - '剩余流量：699.95 GB'
+      - '距离下次重置剩余：30 天'
+      - 套餐到期：2026-09-04
+      - '🇭🇰香港 01 | 1X'
+      - '🇭🇰香港 02 | 1X'
+      - '🇺🇸美国 01 | 1X'
+      - '🇦🇺澳大利亚 01 | 1X'
+      - '🇰🇷韩国 01 | 1X'
+      - '🇰🇷韩国 02 | 1X'
+      - '🇩🇪德国 01 | 1X'
+      - '🇦🇪迪拜 01 | 1X'
+      - '🇬🇧英国 01 | 1X'
+      - '🇮🇳印度 01 | 1X'
+      - '🇸🇬新加坡 01 | 1X'
+      - '🇯🇵日本 01 | 1X'
+      - '🇺🇸美国 01 | IEPL 1.7X | CM'
+      - '🇦🇺澳大利亚 01 | IEPL 1.7X | CM'
+      - '🇰🇷韩国 01 | IEPL 1.7X | CM'
+      - '🇩🇪德国 01 | IEPL 1.7X | CM'
+      - '🇦🇪迪拜 01 | IEPL 1.7X | CM'
+      - '🇬🇧英国 01 | IEPL 1.7X | CM'
+      - '🇮🇳印度 01 | IEPL 1X | CM'
+      - '🇮🇳印度 02 | IEPL 1X | CM'
+      - '🇮🇳印度 03 | IEPL 1X | CM'
+      - '🇭🇰香港 02 | IEPL + UDP 3.1X | CM'
+      - '🇭🇰香港 03 | IEPL + UDP 3.1X | CM'
+      - '🇸🇬新加坡 01 | IEPL + UDP 3.1X | CM'
+      - '🇸🇬新加坡 02 | IEPL + UDP 3.1X | CM'
+      - '🇯🇵日本 01 | IEPL + UDP 1.7X | CM'
+      - '🇯🇵日本 02 | IEPL + UDP 3X | CM'
+      - '🇭🇰香港 01 | 1X | CMI 01'
+      - '🇭🇰香港 01 | 1X | CMI 02'
+      - '🇺🇸美国 01 | 1X | CMI 01'
+  - name: 🇭🇰 HK
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    proxies:
+      - '🇭🇰香港 01 | 1X'
+      - '🇭🇰香港 02 | 1X'
+      - '🇭🇰香港 02 | IEPL + UDP 3.1X | CM'
+      - '🇭🇰香港 03 | IEPL + UDP 3.1X | CM'
+      - '🇭🇰香港 01 | 1X | CMI 01'
+      - '🇭🇰香港 01 | 1X | CMI 02'
+  - name: 🇹🇼 TW
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    proxies: []
+  - name: 🇯🇵 JP
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    proxies:
+      - '🇯🇵日本 01 | 1X'
+      - '🇯🇵日本 01 | IEPL + UDP 1.7X | CM'
+      - '🇯🇵日本 02 | IEPL + UDP 3X | CM'
+  - name: 🇸🇬 SG
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    proxies:
+      - '🇸🇬新加坡 01 | 1X'
+      - '🇸🇬新加坡 01 | IEPL + UDP 3.1X | CM'
+      - '🇸🇬新加坡 02 | IEPL + UDP 3.1X | CM'
+  - name: 🇺🇸 US
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    proxies:
+      - '🇺🇸美国 01 | 1X'
+      - '🇺🇸美国 01 | IEPL 1.7X | CM'
+      - '🇺🇸美国 01 | 1X | CMI 01'
+  - name: 🧊 冷门节点
+    type: select
+    proxies:
+      - '距离下次重置剩余：30 天'
+      - 套餐到期：2026-09-04
+      - '🇦🇺澳大利亚 01 | 1X'
+      - '🇰🇷韩国 01 | 1X'
+      - '🇰🇷韩国 02 | 1X'
+      - '🇩🇪德国 01 | 1X'
+      - '🇦🇪迪拜 01 | 1X'
+      - '🇬🇧英国 01 | 1X'
+      - '🇮🇳印度 01 | 1X'
+      - '🇮🇳印度 02 | IEPL 1X | CM'
+      - '🇮🇳印度 03 | IEPL 1X | CM'
+      - '🇦🇺澳大利亚 01 | IEPL 1.7X | CM'
+      - '🇰🇷韩国 01 | IEPL 1.7X | CM'
+      - '🇩🇪德国 01 | IEPL 1.7X | CM'
+      - '🇦🇪迪拜 01 | IEPL 1.7X | CM'
+      - '🇬🇧英国 01 | IEPL 1.7X | CM'
 rules:
-    - 'IP-CIDR,1.1.1.1/32,CyberGuard,no-resolve'
-    - 'IP-CIDR,8.8.8.8/32,CyberGuard,no-resolve'
-    - 'DOMAIN-SUFFIX,services.googleapis.cn,CyberGuard'
-    - 'DOMAIN-SUFFIX,xn--ngstr-lra8j.com,CyberGuard'
-    - 'DOMAIN,safebrowsing.urlsec.qq.com,DIRECT'
-    - 'DOMAIN,safebrowsing.googleapis.com,DIRECT'
-    - 'DOMAIN,developer.apple.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,digicert.com,CyberGuard'
-    - 'DOMAIN,ocsp.apple.com,CyberGuard'
-    - 'DOMAIN,ocsp.comodoca.com,CyberGuard'
-    - 'DOMAIN,ocsp.usertrust.com,CyberGuard'
-    - 'DOMAIN,ocsp.sectigo.com,CyberGuard'
-    - 'DOMAIN,ocsp.verisign.net,CyberGuard'
-    - 'DOMAIN-SUFFIX,apple-dns.net,CyberGuard'
-    - 'DOMAIN,testflight.apple.com,CyberGuard'
-    - 'DOMAIN,sandbox.itunes.apple.com,CyberGuard'
-    - 'DOMAIN,itunes.apple.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,apps.apple.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,blobstore.apple.com,CyberGuard'
-    - 'DOMAIN,cvws.icloud-content.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,mzstatic.com,DIRECT'
-    - 'DOMAIN-SUFFIX,itunes.apple.com,DIRECT'
-    - 'DOMAIN-SUFFIX,icloud.com,DIRECT'
-    - 'DOMAIN-SUFFIX,icloud-content.com,DIRECT'
-    - 'DOMAIN-SUFFIX,me.com,DIRECT'
-    - 'DOMAIN-SUFFIX,aaplimg.com,DIRECT'
-    - 'DOMAIN-SUFFIX,cdn20.com,DIRECT'
-    - 'DOMAIN-SUFFIX,cdn-apple.com,DIRECT'
-    - 'DOMAIN-SUFFIX,akadns.net,DIRECT'
-    - 'DOMAIN-SUFFIX,akamaiedge.net,DIRECT'
-    - 'DOMAIN-SUFFIX,edgekey.net,DIRECT'
-    - 'DOMAIN-SUFFIX,mwcloudcdn.com,DIRECT'
-    - 'DOMAIN-SUFFIX,mwcname.com,DIRECT'
-    - 'DOMAIN-SUFFIX,apple.com,DIRECT'
-    - 'DOMAIN-SUFFIX,apple-cloudkit.com,DIRECT'
-    - 'DOMAIN-SUFFIX,apple-mapkit.com,DIRECT'
-    - 'DOMAIN,cn.bing.com,DIRECT'
-    - 'DOMAIN-SUFFIX,126.com,DIRECT'
-    - 'DOMAIN-SUFFIX,126.net,DIRECT'
-    - 'DOMAIN-SUFFIX,127.net,DIRECT'
-    - 'DOMAIN-SUFFIX,163.com,DIRECT'
-    - 'DOMAIN-SUFFIX,360buyimg.com,DIRECT'
-    - 'DOMAIN-SUFFIX,36kr.com,DIRECT'
-    - 'DOMAIN-SUFFIX,acfun.tv,DIRECT'
-    - 'DOMAIN-SUFFIX,air-matters.com,DIRECT'
-    - 'DOMAIN-SUFFIX,aixifan.com,DIRECT'
-    - 'DOMAIN-KEYWORD,alicdn,DIRECT'
-    - 'DOMAIN-KEYWORD,alipay,DIRECT'
-    - 'DOMAIN-KEYWORD,taobao,DIRECT'
-    - 'DOMAIN-SUFFIX,amap.com,DIRECT'
-    - 'DOMAIN-SUFFIX,autonavi.com,DIRECT'
-    - 'DOMAIN-KEYWORD,baidu,DIRECT'
-    - 'DOMAIN-SUFFIX,bdimg.com,DIRECT'
-    - 'DOMAIN-SUFFIX,bdstatic.com,DIRECT'
-    - 'DOMAIN-SUFFIX,bilibili.com,DIRECT'
-    - 'DOMAIN-SUFFIX,bilivideo.com,DIRECT'
-    - 'DOMAIN-SUFFIX,caiyunapp.com,DIRECT'
-    - 'DOMAIN-SUFFIX,clouddn.com,DIRECT'
-    - 'DOMAIN-SUFFIX,cnbeta.com,DIRECT'
-    - 'DOMAIN-SUFFIX,cnbetacdn.com,DIRECT'
-    - 'DOMAIN-SUFFIX,cootekservice.com,DIRECT'
-    - 'DOMAIN-SUFFIX,csdn.net,DIRECT'
-    - 'DOMAIN-SUFFIX,ctrip.com,DIRECT'
-    - 'DOMAIN-SUFFIX,dgtle.com,DIRECT'
-    - 'DOMAIN-SUFFIX,dianping.com,DIRECT'
-    - 'DOMAIN-SUFFIX,douban.com,DIRECT'
-    - 'DOMAIN-SUFFIX,doubanio.com,DIRECT'
-    - 'DOMAIN-SUFFIX,duokan.com,DIRECT'
-    - 'DOMAIN-SUFFIX,easou.com,DIRECT'
-    - 'DOMAIN-SUFFIX,ele.me,DIRECT'
-    - 'DOMAIN-SUFFIX,feng.com,DIRECT'
-    - 'DOMAIN-SUFFIX,fir.im,DIRECT'
-    - 'DOMAIN-SUFFIX,frdic.com,DIRECT'
-    - 'DOMAIN-SUFFIX,g-cores.com,DIRECT'
-    - 'DOMAIN-SUFFIX,godic.net,DIRECT'
-    - 'DOMAIN-SUFFIX,gtimg.com,DIRECT'
-    - 'DOMAIN,cdn.hockeyapp.net,DIRECT'
-    - 'DOMAIN-SUFFIX,hongxiu.com,DIRECT'
-    - 'DOMAIN-SUFFIX,hxcdn.net,DIRECT'
-    - 'DOMAIN-SUFFIX,iciba.com,DIRECT'
-    - 'DOMAIN-SUFFIX,ifeng.com,DIRECT'
-    - 'DOMAIN-SUFFIX,ifengimg.com,DIRECT'
-    - 'DOMAIN-SUFFIX,ipip.net,DIRECT'
-    - 'DOMAIN-SUFFIX,iqiyi.com,DIRECT'
-    - 'DOMAIN-SUFFIX,jd.com,DIRECT'
-    - 'DOMAIN-SUFFIX,jianshu.com,DIRECT'
-    - 'DOMAIN-SUFFIX,knewone.com,DIRECT'
-    - 'DOMAIN-SUFFIX,le.com,DIRECT'
-    - 'DOMAIN-SUFFIX,lecloud.com,DIRECT'
-    - 'DOMAIN-SUFFIX,lemicp.com,DIRECT'
-    - 'DOMAIN-SUFFIX,licdn.com,DIRECT'
-    - 'DOMAIN-SUFFIX,luoo.net,DIRECT'
-    - 'DOMAIN-SUFFIX,meituan.com,DIRECT'
-    - 'DOMAIN-SUFFIX,meituan.net,DIRECT'
-    - 'DOMAIN-SUFFIX,mi.com,DIRECT'
-    - 'DOMAIN-SUFFIX,miaopai.com,DIRECT'
-    - 'DOMAIN-SUFFIX,microsoft.com,DIRECT'
-    - 'DOMAIN-SUFFIX,microsoftonline.com,DIRECT'
-    - 'DOMAIN-SUFFIX,miui.com,DIRECT'
-    - 'DOMAIN-SUFFIX,miwifi.com,DIRECT'
-    - 'DOMAIN-SUFFIX,mob.com,DIRECT'
-    - 'DOMAIN-SUFFIX,netease.com,DIRECT'
-    - 'DOMAIN-SUFFIX,office.com,DIRECT'
-    - 'DOMAIN-SUFFIX,office365.com,DIRECT'
-    - 'DOMAIN-KEYWORD,officecdn,DIRECT'
-    - 'DOMAIN-SUFFIX,oschina.net,DIRECT'
-    - 'DOMAIN-SUFFIX,ppsimg.com,DIRECT'
-    - 'DOMAIN-SUFFIX,pstatp.com,DIRECT'
-    - 'DOMAIN-SUFFIX,qcloud.com,DIRECT'
-    - 'DOMAIN-SUFFIX,qdaily.com,DIRECT'
-    - 'DOMAIN-SUFFIX,qdmm.com,DIRECT'
-    - 'DOMAIN-SUFFIX,qhimg.com,DIRECT'
-    - 'DOMAIN-SUFFIX,qhres.com,DIRECT'
-    - 'DOMAIN-SUFFIX,qidian.com,DIRECT'
-    - 'DOMAIN-SUFFIX,qihucdn.com,DIRECT'
-    - 'DOMAIN-SUFFIX,qiniu.com,DIRECT'
-    - 'DOMAIN-SUFFIX,qiniucdn.com,DIRECT'
-    - 'DOMAIN-SUFFIX,qiyipic.com,DIRECT'
-    - 'DOMAIN-SUFFIX,qq.com,DIRECT'
-    - 'DOMAIN-SUFFIX,qqurl.com,DIRECT'
-    - 'DOMAIN-SUFFIX,rarbg.to,DIRECT'
-    - 'DOMAIN-SUFFIX,ruguoapp.com,DIRECT'
-    - 'DOMAIN-SUFFIX,segmentfault.com,DIRECT'
-    - 'DOMAIN-SUFFIX,sinaapp.com,DIRECT'
-    - 'DOMAIN-SUFFIX,smzdm.com,DIRECT'
-    - 'DOMAIN-SUFFIX,snapdrop.net,DIRECT'
-    - 'DOMAIN-SUFFIX,sogou.com,DIRECT'
-    - 'DOMAIN-SUFFIX,sogoucdn.com,DIRECT'
-    - 'DOMAIN-SUFFIX,sohu.com,DIRECT'
-    - 'DOMAIN-SUFFIX,soku.com,DIRECT'
-    - 'DOMAIN-SUFFIX,speedtest.net,DIRECT'
-    - 'DOMAIN-SUFFIX,sspai.com,DIRECT'
-    - 'DOMAIN-SUFFIX,suning.com,DIRECT'
-    - 'DOMAIN-SUFFIX,taobao.com,DIRECT'
-    - 'DOMAIN-SUFFIX,tencent.com,DIRECT'
-    - 'DOMAIN-SUFFIX,tenpay.com,DIRECT'
-    - 'DOMAIN-SUFFIX,tianyancha.com,DIRECT'
-    - 'DOMAIN-SUFFIX,tmall.com,DIRECT'
-    - 'DOMAIN-SUFFIX,tudou.com,DIRECT'
-    - 'DOMAIN-SUFFIX,umetrip.com,DIRECT'
-    - 'DOMAIN-SUFFIX,upaiyun.com,DIRECT'
-    - 'DOMAIN-SUFFIX,upyun.com,DIRECT'
-    - 'DOMAIN-SUFFIX,veryzhun.com,DIRECT'
-    - 'DOMAIN-SUFFIX,weather.com,DIRECT'
-    - 'DOMAIN-SUFFIX,weibo.com,DIRECT'
-    - 'DOMAIN-SUFFIX,xiami.com,DIRECT'
-    - 'DOMAIN-SUFFIX,xiami.net,DIRECT'
-    - 'DOMAIN-SUFFIX,xiaomicp.com,DIRECT'
-    - 'DOMAIN-SUFFIX,ximalaya.com,DIRECT'
-    - 'DOMAIN-SUFFIX,xmcdn.com,DIRECT'
-    - 'DOMAIN-SUFFIX,xunlei.com,DIRECT'
-    - 'DOMAIN-SUFFIX,yhd.com,DIRECT'
-    - 'DOMAIN-SUFFIX,yihaodianimg.com,DIRECT'
-    - 'DOMAIN-SUFFIX,yinxiang.com,DIRECT'
-    - 'DOMAIN-SUFFIX,ykimg.com,DIRECT'
-    - 'DOMAIN-SUFFIX,youdao.com,DIRECT'
-    - 'DOMAIN-SUFFIX,youku.com,DIRECT'
-    - 'DOMAIN-SUFFIX,zealer.com,DIRECT'
-    - 'DOMAIN-SUFFIX,zhihu.com,DIRECT'
-    - 'DOMAIN-SUFFIX,zhimg.com,DIRECT'
-    - 'DOMAIN-SUFFIX,zimuzu.tv,DIRECT'
-    - 'DOMAIN-SUFFIX,zoho.com,DIRECT'
-    - 'DOMAIN-KEYWORD,amazon,CyberGuard'
-    - 'DOMAIN-KEYWORD,google,CyberGuard'
-    - 'DOMAIN-KEYWORD,gmail,CyberGuard'
-    - 'DOMAIN-KEYWORD,youtube,CyberGuard'
-    - 'DOMAIN-KEYWORD,facebook,CyberGuard'
-    - 'DOMAIN-SUFFIX,fb.me,CyberGuard'
-    - 'DOMAIN-SUFFIX,fbcdn.net,CyberGuard'
-    - 'DOMAIN-KEYWORD,twitter,CyberGuard'
-    - 'DOMAIN-KEYWORD,instagram,CyberGuard'
-    - 'DOMAIN-KEYWORD,dropbox,CyberGuard'
-    - 'DOMAIN-SUFFIX,twimg.com,CyberGuard'
-    - 'DOMAIN-KEYWORD,blogspot,CyberGuard'
-    - 'DOMAIN-SUFFIX,youtu.be,CyberGuard'
-    - 'DOMAIN-KEYWORD,whatsapp,CyberGuard'
-    - 'DOMAIN-KEYWORD,admarvel,REJECT'
-    - 'DOMAIN-KEYWORD,admaster,REJECT'
-    - 'DOMAIN-KEYWORD,adsage,REJECT'
-    - 'DOMAIN-KEYWORD,adsmogo,REJECT'
-    - 'DOMAIN-KEYWORD,adsrvmedia,REJECT'
-    - 'DOMAIN-KEYWORD,adwords,REJECT'
-    - 'DOMAIN-KEYWORD,adservice,REJECT'
-    - 'DOMAIN-SUFFIX,appsflyer.com,REJECT'
-    - 'DOMAIN-KEYWORD,domob,REJECT'
-    - 'DOMAIN-SUFFIX,doubleclick.net,REJECT'
-    - 'DOMAIN-KEYWORD,duomeng,REJECT'
-    - 'DOMAIN-KEYWORD,dwtrack,REJECT'
-    - 'DOMAIN-KEYWORD,guanggao,REJECT'
-    - 'DOMAIN-KEYWORD,lianmeng,REJECT'
-    - 'DOMAIN-SUFFIX,mmstat.com,REJECT'
-    - 'DOMAIN-KEYWORD,mopub,REJECT'
-    - 'DOMAIN-KEYWORD,omgmta,REJECT'
-    - 'DOMAIN-KEYWORD,openx,REJECT'
-    - 'DOMAIN-KEYWORD,partnerad,REJECT'
-    - 'DOMAIN-KEYWORD,pingfore,REJECT'
-    - 'DOMAIN-KEYWORD,supersonicads,REJECT'
-    - 'DOMAIN-KEYWORD,uedas,REJECT'
-    - 'DOMAIN-KEYWORD,umeng,REJECT'
-    - 'DOMAIN-KEYWORD,usage,REJECT'
-    - 'DOMAIN-SUFFIX,vungle.com,REJECT'
-    - 'DOMAIN-KEYWORD,wlmonitor,REJECT'
-    - 'DOMAIN-KEYWORD,zjtoolbar,REJECT'
-    - 'DOMAIN-SUFFIX,9to5mac.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,abpchina.org,CyberGuard'
-    - 'DOMAIN-SUFFIX,adblockplus.org,CyberGuard'
-    - 'DOMAIN-SUFFIX,adobe.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,akamaized.net,CyberGuard'
-    - 'DOMAIN-SUFFIX,alfredapp.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,amplitude.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,ampproject.org,CyberGuard'
-    - 'DOMAIN-SUFFIX,android.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,angularjs.org,CyberGuard'
-    - 'DOMAIN-SUFFIX,aolcdn.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,apkpure.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,appledaily.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,appshopper.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,appspot.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,arcgis.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,archive.org,CyberGuard'
-    - 'DOMAIN-SUFFIX,armorgames.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,aspnetcdn.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,att.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,awsstatic.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,azureedge.net,CyberGuard'
-    - 'DOMAIN-SUFFIX,azurewebsites.net,CyberGuard'
-    - 'DOMAIN-SUFFIX,bing.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,bintray.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,bit.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,bit.ly,CyberGuard'
-    - 'DOMAIN-SUFFIX,bitbucket.org,CyberGuard'
-    - 'DOMAIN-SUFFIX,bjango.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,bkrtx.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,blog.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,blogcdn.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,blogger.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,blogsmithmedia.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,blogspot.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,blogspot.hk,CyberGuard'
-    - 'DOMAIN-SUFFIX,bloomberg.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,box.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,box.net,CyberGuard'
-    - 'DOMAIN-SUFFIX,cachefly.net,CyberGuard'
-    - 'DOMAIN-SUFFIX,chromium.org,CyberGuard'
-    - 'DOMAIN-SUFFIX,cl.ly,CyberGuard'
-    - 'DOMAIN-SUFFIX,cloudflare.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,cloudfront.net,CyberGuard'
-    - 'DOMAIN-SUFFIX,cloudmagic.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,cmail19.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,cnet.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,cocoapods.org,CyberGuard'
-    - 'DOMAIN-SUFFIX,comodoca.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,crashlytics.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,culturedcode.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,d.pr,CyberGuard'
-    - 'DOMAIN-SUFFIX,danilo.to,CyberGuard'
-    - 'DOMAIN-SUFFIX,dayone.me,CyberGuard'
-    - 'DOMAIN-SUFFIX,db.tt,CyberGuard'
-    - 'DOMAIN-SUFFIX,deskconnect.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,disq.us,CyberGuard'
-    - 'DOMAIN-SUFFIX,disqus.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,disquscdn.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,dnsimple.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,docker.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,dribbble.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,droplr.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,duckduckgo.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,dueapp.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,dytt8.net,CyberGuard'
-    - 'DOMAIN-SUFFIX,edgecastcdn.net,CyberGuard'
-    - 'DOMAIN-SUFFIX,edgekey.net,CyberGuard'
-    - 'DOMAIN-SUFFIX,edgesuite.net,CyberGuard'
-    - 'DOMAIN-SUFFIX,engadget.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,entrust.net,CyberGuard'
-    - 'DOMAIN-SUFFIX,eurekavpt.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,evernote.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,fabric.io,CyberGuard'
-    - 'DOMAIN-SUFFIX,fast.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,fastly.net,CyberGuard'
-    - 'DOMAIN-SUFFIX,fc2.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,feedburner.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,feedly.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,feedsportal.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,fiftythree.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,firebaseio.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,flexibits.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,flickr.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,flipboard.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,g.co,CyberGuard'
-    - 'DOMAIN-SUFFIX,gabia.net,CyberGuard'
-    - 'DOMAIN-SUFFIX,geni.us,CyberGuard'
-    - 'DOMAIN-SUFFIX,gfx.ms,CyberGuard'
-    - 'DOMAIN-SUFFIX,ggpht.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,ghostnoteapp.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,git.io,CyberGuard'
-    - 'DOMAIN-KEYWORD,github,CyberGuard'
-    - 'DOMAIN-SUFFIX,globalsign.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,gmodules.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,godaddy.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,golang.org,CyberGuard'
-    - 'DOMAIN-SUFFIX,gongm.in,CyberGuard'
-    - 'DOMAIN-SUFFIX,goo.gl,CyberGuard'
-    - 'DOMAIN-SUFFIX,goodreaders.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,goodreads.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,gravatar.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,gstatic.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,gvt0.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,hockeyapp.net,CyberGuard'
-    - 'DOMAIN-SUFFIX,hotmail.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,icons8.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,ifixit.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,ift.tt,CyberGuard'
-    - 'DOMAIN-SUFFIX,ifttt.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,iherb.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,imageshack.us,CyberGuard'
-    - 'DOMAIN-SUFFIX,img.ly,CyberGuard'
-    - 'DOMAIN-SUFFIX,imgur.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,imore.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,instapaper.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,ipn.li,CyberGuard'
-    - 'DOMAIN-SUFFIX,is.gd,CyberGuard'
-    - 'DOMAIN-SUFFIX,issuu.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,itgonglun.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,itun.es,CyberGuard'
-    - 'DOMAIN-SUFFIX,ixquick.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,j.mp,CyberGuard'
-    - 'DOMAIN-SUFFIX,js.revsci.net,CyberGuard'
-    - 'DOMAIN-SUFFIX,jshint.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,jtvnw.net,CyberGuard'
-    - 'DOMAIN-SUFFIX,justgetflux.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,kat.cr,CyberGuard'
-    - 'DOMAIN-SUFFIX,klip.me,CyberGuard'
-    - 'DOMAIN-SUFFIX,libsyn.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,linkedin.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,line-apps.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,linode.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,lithium.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,littlehj.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,live.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,live.net,CyberGuard'
-    - 'DOMAIN-SUFFIX,livefilestore.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,llnwd.net,CyberGuard'
-    - 'DOMAIN-SUFFIX,macid.co,CyberGuard'
-    - 'DOMAIN-SUFFIX,macromedia.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,macrumors.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,mashable.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,mathjax.org,CyberGuard'
-    - 'DOMAIN-SUFFIX,medium.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,mega.co.nz,CyberGuard'
-    - 'DOMAIN-SUFFIX,mega.nz,CyberGuard'
-    - 'DOMAIN-SUFFIX,megaupload.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,microsofttranslator.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,mindnode.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,mobile01.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,modmyi.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,msedge.net,CyberGuard'
-    - 'DOMAIN-SUFFIX,myfontastic.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,name.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,nextmedia.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,nsstatic.net,CyberGuard'
-    - 'DOMAIN-SUFFIX,nssurge.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,nyt.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,nytimes.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,omnigroup.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,onedrive.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,onenote.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,ooyala.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,openvpn.net,CyberGuard'
-    - 'DOMAIN-SUFFIX,openwrt.org,CyberGuard'
-    - 'DOMAIN-SUFFIX,orkut.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,osxdaily.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,outlook.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,ow.ly,CyberGuard'
-    - 'DOMAIN-SUFFIX,paddleapi.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,parallels.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,parse.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,pdfexpert.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,periscope.tv,CyberGuard'
-    - 'DOMAIN-SUFFIX,pinboard.in,CyberGuard'
-    - 'DOMAIN-SUFFIX,pinterest.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,pixelmator.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,pixiv.net,CyberGuard'
-    - 'DOMAIN-SUFFIX,playpcesor.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,playstation.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,playstation.com.hk,CyberGuard'
-    - 'DOMAIN-SUFFIX,playstation.net,CyberGuard'
-    - 'DOMAIN-SUFFIX,playstationnetwork.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,pushwoosh.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,rime.im,CyberGuard'
-    - 'DOMAIN-SUFFIX,servebom.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,sfx.ms,CyberGuard'
-    - 'DOMAIN-SUFFIX,shadowsocks.org,CyberGuard'
-    - 'DOMAIN-SUFFIX,sharethis.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,shazam.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,skype.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,smartdnsCyberGuard.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,smartmailcloud.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,sndcdn.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,sony.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,soundcloud.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,sourceforge.net,CyberGuard'
-    - 'DOMAIN-SUFFIX,spotify.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,squarespace.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,sstatic.net,CyberGuard'
-    - 'DOMAIN-SUFFIX,st.luluku.pw,CyberGuard'
-    - 'DOMAIN-SUFFIX,stackoverflow.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,startpage.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,staticflickr.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,steamcommunity.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,symauth.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,symcb.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,symcd.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,tapbots.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,tapbots.net,CyberGuard'
-    - 'DOMAIN-SUFFIX,tdesktop.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,techcrunch.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,techsmith.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,thepiratebay.org,CyberGuard'
-    - 'DOMAIN-SUFFIX,theverge.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,time.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,timeinc.net,CyberGuard'
-    - 'DOMAIN-SUFFIX,tiny.cc,CyberGuard'
-    - 'DOMAIN-SUFFIX,tinypic.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,tmblr.co,CyberGuard'
-    - 'DOMAIN-SUFFIX,todoist.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,trello.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,trustasiassl.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,tumblr.co,CyberGuard'
-    - 'DOMAIN-SUFFIX,tumblr.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,tweetdeck.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,tweetmarker.net,CyberGuard'
-    - 'DOMAIN-SUFFIX,twitch.tv,CyberGuard'
-    - 'DOMAIN-SUFFIX,txmblr.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,typekit.net,CyberGuard'
-    - 'DOMAIN-SUFFIX,ubertags.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,ublock.org,CyberGuard'
-    - 'DOMAIN-SUFFIX,ubnt.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,ulyssesapp.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,urchin.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,usertrust.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,v.gd,CyberGuard'
-    - 'DOMAIN-SUFFIX,v2ex.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,vimeo.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,vimeocdn.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,vine.co,CyberGuard'
-    - 'DOMAIN-SUFFIX,vivaldi.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,vox-cdn.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,vsco.co,CyberGuard'
-    - 'DOMAIN-SUFFIX,vultr.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,w.org,CyberGuard'
-    - 'DOMAIN-SUFFIX,w3schools.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,webtype.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,wikiwand.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,wikileaks.org,CyberGuard'
-    - 'DOMAIN-SUFFIX,wikimedia.org,CyberGuard'
-    - 'DOMAIN-SUFFIX,wikipedia.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,wikipedia.org,CyberGuard'
-    - 'DOMAIN-SUFFIX,windows.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,windows.net,CyberGuard'
-    - 'DOMAIN-SUFFIX,wire.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,wordpress.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,workflowy.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,wp.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,wsj.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,wsj.net,CyberGuard'
-    - 'DOMAIN-SUFFIX,xda-developers.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,xeeno.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,xiti.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,yahoo.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,yimg.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,ying.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,yoyo.org,CyberGuard'
-    - 'DOMAIN-SUFFIX,ytimg.com,CyberGuard'
-    - 'DOMAIN-SUFFIX,telegra.ph,CyberGuard'
-    - 'DOMAIN-SUFFIX,telegram.org,CyberGuard'
-    - 'IP-CIDR,91.108.4.0/22,CyberGuard,no-resolve'
-    - 'IP-CIDR,91.108.8.0/21,CyberGuard,no-resolve'
-    - 'IP-CIDR,91.108.16.0/22,CyberGuard,no-resolve'
-    - 'IP-CIDR,91.108.56.0/22,CyberGuard,no-resolve'
-    - 'IP-CIDR,149.154.160.0/20,CyberGuard,no-resolve'
-    - 'IP-CIDR6,2001:67c:4e8::/48,CyberGuard,no-resolve'
-    - 'IP-CIDR6,2001:b28:f23d::/48,CyberGuard,no-resolve'
-    - 'IP-CIDR6,2001:b28:f23f::/48,CyberGuard,no-resolve'
-    - 'IP-CIDR,120.232.181.162/32,CyberGuard,no-resolve'
-    - 'IP-CIDR,120.241.147.226/32,CyberGuard,no-resolve'
-    - 'IP-CIDR,120.253.253.226/32,CyberGuard,no-resolve'
-    - 'IP-CIDR,120.253.255.162/32,CyberGuard,no-resolve'
-    - 'IP-CIDR,120.253.255.34/32,CyberGuard,no-resolve'
-    - 'IP-CIDR,120.253.255.98/32,CyberGuard,no-resolve'
-    - 'IP-CIDR,180.163.150.162/32,CyberGuard,no-resolve'
-    - 'IP-CIDR,180.163.150.34/32,CyberGuard,no-resolve'
-    - 'IP-CIDR,180.163.151.162/32,CyberGuard,no-resolve'
-    - 'IP-CIDR,180.163.151.34/32,CyberGuard,no-resolve'
-    - 'IP-CIDR,203.208.39.0/24,CyberGuard,no-resolve'
-    - 'IP-CIDR,203.208.40.0/24,CyberGuard,no-resolve'
-    - 'IP-CIDR,203.208.41.0/24,CyberGuard,no-resolve'
-    - 'IP-CIDR,203.208.43.0/24,CyberGuard,no-resolve'
-    - 'IP-CIDR,203.208.50.0/24,CyberGuard,no-resolve'
-    - 'IP-CIDR,220.181.174.162/32,CyberGuard,no-resolve'
-    - 'IP-CIDR,220.181.174.226/32,CyberGuard,no-resolve'
-    - 'IP-CIDR,220.181.174.34/32,CyberGuard,no-resolve'
-    - 'DOMAIN,injections.adguard.org,DIRECT'
-    - 'DOMAIN,local.adguard.org,DIRECT'
-    - 'DOMAIN-SUFFIX,local,DIRECT'
-    - 'IP-CIDR,127.0.0.0/8,DIRECT'
-    - 'IP-CIDR,172.16.0.0/12,DIRECT'
-    - 'IP-CIDR,192.168.0.0/16,DIRECT'
-    - 'IP-CIDR,10.0.0.0/8,DIRECT'
-    - 'IP-CIDR,17.0.0.0/8,DIRECT'
-    - 'IP-CIDR,100.64.0.0/10,DIRECT'
-    - 'IP-CIDR,224.0.0.0/4,DIRECT'
-    - 'IP-CIDR6,fe80::/10,DIRECT'
-    - 'DOMAIN-SUFFIX,cn,DIRECT'
-    - 'DOMAIN-KEYWORD,-cn,DIRECT'
-    - 'GEOIP,CN,DIRECT'
-    - 'MATCH,CyberGuard'
+  - GEOSITE,adobe,🟥 Adobe
+  - GEOIP,adobe,🟥 Adobe,no-resolve
+  - GEOSITE,private,DIRECT
+  - GEOIP,private,DIRECT,no-resolve
+  - DOMAIN,*m-team*,DIRECT
+  - DOMAIN,*quickconnect*,DIRECT
+  - DOMAIN,*synology*,DIRECT
+  - DOMAIN-SUFFIX,00333118.com,DIRECT
+  - DOMAIN-SUFFIX,0044696.com,DIRECT
+  - DOMAIN-SUFFIX,03241119.xyz,DIRECT
+  - DOMAIN-SUFFIX,0734cn.top,DIRECT
+  - DOMAIN-SUFFIX,112114.xyz,DIRECT
+  - DOMAIN-SUFFIX,115cdn.de,DIRECT
+  - DOMAIN-SUFFIX,17van.com,DIRECT
+  - DOMAIN-SUFFIX,1996999.xyz,DIRECT
+  - DOMAIN-SUFFIX,204cloud.com,DIRECT
+  - DOMAIN-SUFFIX,2mcnxs.cc,DIRECT
+  - DOMAIN-SUFFIX,365ting.com,DIRECT
+  - DOMAIN-SUFFIX,365wp.top,DIRECT
+  - DOMAIN-SUFFIX,3d-apollo.com,DIRECT
+  - DOMAIN-SUFFIX,3dwhere.com,DIRECT
+  - DOMAIN-SUFFIX,3gxk.net,DIRECT
+  - DOMAIN-SUFFIX,419g.com,DIRECT
+  - DOMAIN-SUFFIX,4399zmxy.com,DIRECT
+  - DOMAIN-SUFFIX,4kgj.com,DIRECT
+  - DOMAIN-SUFFIX,4xiaoshuo.org,DIRECT
+  - DOMAIN-SUFFIX,51kandianshi.com,DIRECT
+  - DOMAIN-SUFFIX,51tbox.com,DIRECT
+  - DOMAIN-SUFFIX,51wanxue.com,DIRECT
+  - DOMAIN-SUFFIX,51zmt.top,DIRECT
+  - DOMAIN-SUFFIX,52jiawei.com,DIRECT
+  - DOMAIN-SUFFIX,52met.com,DIRECT
+  - DOMAIN-SUFFIX,52muban.com,DIRECT
+  - DOMAIN-SUFFIX,52youzai.com,DIRECT
+  - DOMAIN-SUFFIX,55555.ink,DIRECT
+  - DOMAIN-SUFFIX,580ai.net,DIRECT
+  - DOMAIN-SUFFIX,657192.com,DIRECT
+  - DOMAIN-SUFFIX,66990000.xyz,DIRECT
+  - DOMAIN-SUFFIX,6v520.net,DIRECT
+  - DOMAIN-SUFFIX,737698.xyz,DIRECT
+  - DOMAIN-SUFFIX,77shuku.org,DIRECT
+  - DOMAIN-SUFFIX,7sef.com,DIRECT
+  - DOMAIN-SUFFIX,85sc.com,DIRECT
+  - DOMAIN-SUFFIX,86656.net,DIRECT
+  - DOMAIN-SUFFIX,88996api.cloud,DIRECT
+  - DOMAIN-SUFFIX,8kc.top,DIRECT
+  - DOMAIN-SUFFIX,900cha.com,DIRECT
+  - DOMAIN-SUFFIX,91shenfan.com,DIRECT
+  - DOMAIN-SUFFIX,97973399.com,DIRECT
+  - DOMAIN-SUFFIX,985hezi.com,DIRECT
+  - DOMAIN-SUFFIX,998tool.com,DIRECT
+  - DOMAIN-SUFFIX,a0d.top,DIRECT
+  - DOMAIN-SUFFIX,aaawz.cc,DIRECT
+  - DOMAIN-SUFFIX,acepanel.net,DIRECT
+  - DOMAIN-SUFFIX,acggit.com,DIRECT
+  - DOMAIN-SUFFIX,adobe.com,DIRECT
+  - DOMAIN-SUFFIX,afeica.com,DIRECT
+  - DOMAIN-SUFFIX,afuns.me,DIRECT
+  - DOMAIN-SUFFIX,ahlt10010.com,DIRECT
+  - DOMAIN-SUFFIX,aibeike.com,DIRECT
+  - DOMAIN-SUFFIX,aichangbaishan.com,DIRECT
+  - DOMAIN-SUFFIX,aidien.fun,DIRECT
+  - DOMAIN-SUFFIX,aidream.website,DIRECT
+  - DOMAIN-SUFFIX,aigodlike.com,DIRECT
+  - DOMAIN-SUFFIX,aisnogames.com,DIRECT
+  - DOMAIN-SUFFIX,aistudio-app.com,DIRECT
+  - DOMAIN-SUFFIX,akamaihd.net,DIRECT
+  - DOMAIN-SUFFIX,akamaized.net,DIRECT
+  - DOMAIN-SUFFIX,alonginwind.eu.org,DIRECT
+  - DOMAIN-SUFFIX,alonginwind.to,DIRECT
+  - DOMAIN-SUFFIX,alonginwind.top,DIRECT
+  - DOMAIN-SUFFIX,aloys233.top,DIRECT
+  - DOMAIN-SUFFIX,antping.com,DIRECT
+  - DOMAIN-SUFFIX,anycubic.com,DIRECT
+  - DOMAIN-SUFFIX,anythinktech.com,DIRECT
+  - DOMAIN-SUFFIX,anytocopy.com,DIRECT
+  - DOMAIN-SUFFIX,ap-leasing.com,DIRECT
+  - DOMAIN-SUFFIX,api.myip.com,DIRECT
+  - DOMAIN-SUFFIX,apm-log-upload-os.hoyoverse.com,DIRECT
+  - DOMAIN-SUFFIX,aqtwwx.net,DIRECT
+  - DOMAIN-SUFFIX,argotunnel.com,DIRECT
+  - DOMAIN-SUFFIX,armvm.com,DIRECT
+  - DOMAIN-SUFFIX,asgardion.space,DIRECT
+  - DOMAIN-SUFFIX,atticus.vip,DIRECT
+  - DOMAIN-SUFFIX,awstme.top,DIRECT
+  - DOMAIN-SUFFIX,axuex.top,DIRECT
+  - DOMAIN-SUFFIX,ba-hospital.com,DIRECT
+  - DOMAIN-SUFFIX,babawar.com,DIRECT
+  - DOMAIN-SUFFIX,baicaf.com,DIRECT
+  - DOMAIN-SUFFIX,baiyishequ.com,DIRECT
+  - DOMAIN-SUFFIX,banban.work,DIRECT
+  - DOMAIN-SUFFIX,batchat.com,DIRECT
+  - DOMAIN-SUFFIX,bdcb.cc,DIRECT
+  - DOMAIN-SUFFIX,beautifulcarrot.com,DIRECT
+  - DOMAIN-SUFFIX,belimked.com,DIRECT
+  - DOMAIN-SUFFIX,betahub.tech,DIRECT
+  - DOMAIN-SUFFIX,biandangroup.com,DIRECT
+  - DOMAIN-SUFFIX,biaoda.me,DIRECT
+  - DOMAIN-SUFFIX,bingshandashu.com,DIRECT
+  - DOMAIN-SUFFIX,bjssjsyy.com,DIRECT
+  - DOMAIN-SUFFIX,bjtzeduyun.com,DIRECT
+  - DOMAIN-SUFFIX,bochaai.com,DIRECT
+  - DOMAIN-SUFFIX,bochk.com,DIRECT
+  - DOMAIN-SUFFIX,boxim.online,DIRECT
+  - DOMAIN-SUFFIX,boyuemobile.com,DIRECT
+  - DOMAIN-SUFFIX,bsbsb.top,DIRECT
+  - DOMAIN-SUFFIX,bunny.net,DIRECT
+  - DOMAIN-SUFFIX,ca-sinfusi.com,DIRECT
+  - DOMAIN-SUFFIX,canghaiip.com,DIRECT
+  - DOMAIN-SUFFIX,cangjie-lang.net,DIRECT
+  - DOMAIN-SUFFIX,ccw.site,DIRECT
+  - DOMAIN-SUFFIX,cdn.ist,DIRECT
+  - DOMAIN-SUFFIX,centbrowser.net,DIRECT
+  - DOMAIN-SUFFIX,cftunnel.com,DIRECT
+  - DOMAIN-SUFFIX,cg3da.com,DIRECT
+  - DOMAIN-SUFFIX,cgicop.com,DIRECT
+  - DOMAIN-SUFFIX,chaxunjiao.com,DIRECT
+  - DOMAIN-SUFFIX,chaz.fun,DIRECT
+  - DOMAIN-SUFFIX,checkip.dyndns.org,DIRECT
+  - DOMAIN-SUFFIX,checkipv6.dyndns.org,DIRECT
+  - DOMAIN-SUFFIX,chenyuxia.com,DIRECT
+  - DOMAIN-SUFFIX,cheriexsky.love,DIRECT
+  - DOMAIN-SUFFIX,cheshire.top,DIRECT
+  - DOMAIN-SUFFIX,chessease.net,DIRECT
+  - DOMAIN-SUFFIX,chii.in,DIRECT
+  - DOMAIN-SUFFIX,chinatle.com,DIRECT
+  - DOMAIN-SUFFIX,chujingapp.com,DIRECT
+  - DOMAIN-SUFFIX,chushi.cool,DIRECT
+  - DOMAIN-SUFFIX,clivia.fun,DIRECT
+  - DOMAIN-SUFFIX,cmbc.run,DIRECT
+  - DOMAIN-SUFFIX,cmhk.com,DIRECT
+  - DOMAIN-SUFFIX,cn-music.mefun.vip,DIRECT
+  - DOMAIN-SUFFIX,cnb.space,DIRECT
+  - DOMAIN-SUFFIX,cocav.com,DIRECT
+  - DOMAIN-SUFFIX,code-relay.com,DIRECT
+  - DOMAIN-SUFFIX,codeloop.top,DIRECT
+  - DOMAIN-SUFFIX,coffee-iot.com,DIRECT
+  - DOMAIN-SUFFIX,cone-x.com,DIRECT
+  - DOMAIN-SUFFIX,congmiqq.com,DIRECT
+  - DOMAIN-SUFFIX,constasj.me,DIRECT
+  - DOMAIN-SUFFIX,coros.com,DIRECT
+  - DOMAIN-SUFFIX,crrcgo.cc,DIRECT
+  - DOMAIN-SUFFIX,crtyhr.com,DIRECT
+  - DOMAIN-SUFFIX,csqaq.com,DIRECT
+  - DOMAIN-SUFFIX,cym520.top,DIRECT
+  - DOMAIN-SUFFIX,cyouzai.com,DIRECT
+  - DOMAIN-SUFFIX,d4ctech.com,DIRECT
+  - DOMAIN-SUFFIX,dadateach.com,DIRECT
+  - DOMAIN-SUFFIX,dahai96.com,DIRECT
+  - DOMAIN-SUFFIX,daocloud.vip,DIRECT
+  - DOMAIN-SUFFIX,day.app,DIRECT
+  - DOMAIN-SUFFIX,dayilive.com,DIRECT
+  - DOMAIN-SUFFIX,dcgstd.com,DIRECT
+  - DOMAIN-SUFFIX,dcshfu.com,DIRECT
+  - DOMAIN-SUFFIX,ddsrem.com,DIRECT
+  - DOMAIN-SUFFIX,ddzn.tech,DIRECT
+  - DOMAIN-SUFFIX,dell.com,DIRECT
+  - DOMAIN-SUFFIX,dfhog.com,DIRECT
+  - DOMAIN-SUFFIX,dhub.kubesre.xyz,DIRECT
+  - DOMAIN-SUFFIX,dingdingzn.com,DIRECT
+  - DOMAIN-SUFFIX,divoiotcloud.com,DIRECT
+  - DOMAIN-SUFFIX,diyiedu.com,DIRECT
+  - DOMAIN-SUFFIX,dnshe.com,DIRECT
+  - DOMAIN-SUFFIX,docker.1panel.live,DIRECT
+  - DOMAIN-SUFFIX,docker.kejilion.pro,DIRECT
+  - DOMAIN-SUFFIX,docker.unsee.tech,DIRECT
+  - DOMAIN-SUFFIX,dockerpull.org,DIRECT
+  - DOMAIN-SUFFIX,dockerpull.pw,DIRECT
+  - DOMAIN-SUFFIX,dothantech.com,DIRECT
+  - DOMAIN-SUFFIX,douqq.com,DIRECT
+  - DOMAIN-SUFFIX,drvceo.com,DIRECT
+  - DOMAIN-SUFFIX,dskj-ops.com,DIRECT
+  - DOMAIN-SUFFIX,dushe1.app,DIRECT
+  - DOMAIN-SUFFIX,eagsen.com,DIRECT
+  - DOMAIN-SUFFIX,easytier.top,DIRECT
+  - DOMAIN-SUFFIX,easytomessage.com,DIRECT
+  - DOMAIN-SUFFIX,eceshi.com,DIRECT
+  - DOMAIN-SUFFIX,einfo-tech.com,DIRECT
+  - DOMAIN-SUFFIX,emby.yun,DIRECT
+  - DOMAIN-SUFFIX,englibrary.com,DIRECT
+  - DOMAIN-SUFFIX,enyugame.net,DIRECT
+  - DOMAIN-SUFFIX,epark.cc,DIRECT
+  - DOMAIN-SUFFIX,epg.aptv.app,DIRECT
+  - DOMAIN-SUFFIX,epg.v1.mk,DIRECT
+  - DOMAIN-SUFFIX,erocraft.com,DIRECT
+  - DOMAIN-SUFFIX,et0731.com,DIRECT
+  - DOMAIN-SUFFIX,everdrawing.com,DIRECT
+  - DOMAIN-SUFFIX,excelbbx.net,DIRECT
+  - DOMAIN-SUFFIX,exiliumgf.com,DIRECT
+  - DOMAIN-SUFFIX,fb71ef91e1014.beer,DIRECT
+  - DOMAIN-SUFFIX,fdfinvoice.com,DIRECT
+  - DOMAIN-SUFFIX,feihengip.com,DIRECT
+  - DOMAIN-SUFFIX,feizhiyi.com,DIRECT
+  - DOMAIN-SUFFIX,fengda.me,DIRECT
+  - DOMAIN-SUFFIX,fengsutb.com,DIRECT
+  - DOMAIN-SUFFIX,ffhome.com,DIRECT
+  - DOMAIN-SUFFIX,fjpit.com,DIRECT
+  - DOMAIN-SUFFIX,flingtrainer.com,DIRECT
+  - DOMAIN-SUFFIX,fofuai.com,DIRECT
+  - DOMAIN-SUFFIX,fowep.com,DIRECT
+  - DOMAIN-SUFFIX,freetv.top,DIRECT
+  - DOMAIN-SUFFIX,frp-ski.com,DIRECT
+  - DOMAIN-SUFFIX,fssbcc.top,DIRECT
+  - DOMAIN-SUFFIX,fsytss.com,DIRECT
+  - DOMAIN-SUFFIX,ft07.com,DIRECT
+  - DOMAIN-SUFFIX,ftqq.com,DIRECT
+  - DOMAIN-SUFFIX,functorz.com,DIRECT
+  - DOMAIN-SUFFIX,fussengroup.com,DIRECT
+  - DOMAIN-SUFFIX,fuyinkeji.top,DIRECT
+  - DOMAIN-SUFFIX,fuziche.com,DIRECT
+  - DOMAIN-SUFFIX,fzshouji.com,DIRECT
+  - DOMAIN-SUFFIX,fzvcolco.com,DIRECT
+  - DOMAIN-SUFFIX,fzwqq.com,DIRECT
+  - DOMAIN-SUFFIX,gaishitongshu.com,DIRECT
+  - DOMAIN-SUFFIX,game.maj-soul.com,DIRECT
+  - DOMAIN-SUFFIX,gamepp.com,DIRECT
+  - DOMAIN-SUFFIX,gangtise.com,DIRECT
+  - DOMAIN-SUFFIX,gaojiua.com,DIRECT
+  - DOMAIN-SUFFIX,gaze.run,DIRECT
+  - DOMAIN-SUFFIX,gdcucc.v1.mk,DIRECT
+  - DOMAIN-SUFFIX,geektool.top,DIRECT
+  - DOMAIN-SUFFIX,gegeselect.hk,DIRECT
+  - DOMAIN-SUFFIX,gelaiyun.net,DIRECT
+  - DOMAIN-SUFFIX,ggbond.org,DIRECT
+  - DOMAIN-SUFFIX,gh-proxy.com,DIRECT
+  - DOMAIN-SUFFIX,gh.con.sh,DIRECT
+  - DOMAIN-SUFFIX,gh.ddlc.top,DIRECT
+  - DOMAIN-SUFFIX,gh.llkk.cc,DIRECT
+  - DOMAIN-SUFFIX,ghfast.top,DIRECT
+  - DOMAIN-SUFFIX,ghoxz.com,DIRECT
+  - DOMAIN-SUFFIX,ghp.ci,DIRECT
+  - DOMAIN-SUFFIX,ghproxy.cc,DIRECT
+  - DOMAIN-SUFFIX,ghproxy.cfd,DIRECT
+  - DOMAIN-SUFFIX,ghps.cc,DIRECT
+  - DOMAIN-SUFFIX,gifpay.com,DIRECT
+  - DOMAIN-SUFFIX,giomeru.com,DIRECT
+  - DOMAIN-SUFFIX,girigirilove.com,DIRECT
+  - DOMAIN-SUFFIX,git.886.be,DIRECT
+  - DOMAIN-SUFFIX,github.abskoop.workers.dev,DIRECT
+  - DOMAIN-SUFFIX,github.boki.moe,DIRECT
+  - DOMAIN-SUFFIX,github.moeyy.xyz,DIRECT
+  - DOMAIN-SUFFIX,github.site,DIRECT
+  - DOMAIN-SUFFIX,github.store,DIRECT
+  - DOMAIN-SUFFIX,giveup.top,DIRECT
+  - DOMAIN-SUFFIX,gjtool.com,DIRECT
+  - DOMAIN-SUFFIX,gmoj.net,DIRECT
+  - DOMAIN-SUFFIX,gmya.net,DIRECT
+  - DOMAIN-SUFFIX,goalmapapp.com,DIRECT
+  - DOMAIN-SUFFIX,goka.top,DIRECT
+  - DOMAIN-SUFFIX,gongxiangjizhang.com,DIRECT
+  - DOMAIN-SUFFIX,goofish.pro,DIRECT
+  - DOMAIN-SUFFIX,googoc.com,DIRECT
+  - DOMAIN-SUFFIX,gootho.com,DIRECT
+  - DOMAIN-SUFFIX,gpetrip.com,DIRECT
+  - DOMAIN-SUFFIX,gpgwx.com,DIRECT
+  - DOMAIN-SUFFIX,gseen.com,DIRECT
+  - DOMAIN-SUFFIX,gsgltz.com,DIRECT
+  - DOMAIN-SUFFIX,gsjkjt.com,DIRECT
+  - DOMAIN-SUFFIX,gsnhcg.com,DIRECT
+  - DOMAIN-SUFFIX,gsstic.com,DIRECT
+  - DOMAIN-SUFFIX,guaitao.cc,DIRECT
+  - DOMAIN-SUFFIX,guangyapan.com,DIRECT
+  - DOMAIN-SUFFIX,gvgoo.com,DIRECT
+  - DOMAIN-SUFFIX,gwmapp-w.com,DIRECT
+  - DOMAIN-SUFFIX,gxnnjidingkeji.top,DIRECT
+  - DOMAIN-SUFFIX,gzybao.com,DIRECT
+  - DOMAIN-SUFFIX,halvie.com,DIRECT
+  - DOMAIN-SUFFIX,ham.xin,DIRECT
+  - DOMAIN-SUFFIX,hangnakeji.com,DIRECT
+  - DOMAIN-SUFFIX,haofanhuoban.com,DIRECT
+  - DOMAIN-SUFFIX,haojieyun.com,DIRECT
+  - DOMAIN-SUFFIX,haoxueche.com,DIRECT
+  - DOMAIN-SUFFIX,harbourmooc.com,DIRECT
+  - DOMAIN-SUFFIX,hbcof.com,DIRECT
+  - DOMAIN-SUFFIX,hbctic.com,DIRECT
+  - DOMAIN-SUFFIX,hbymfswz.com,DIRECT
+  - DOMAIN-SUFFIX,hdbz.net,DIRECT
+  - DOMAIN-SUFFIX,hexiny.com,DIRECT
+  - DOMAIN-SUFFIX,hezuvip.com,DIRECT
+  - DOMAIN-SUFFIX,hf-mirror.com,DIRECT
+  - DOMAIN-SUFFIX,hfhs8x.info,DIRECT
+  - DOMAIN-SUFFIX,hhtvc.com,DIRECT
+  - DOMAIN-SUFFIX,hijin.vip,DIRECT
+  - DOMAIN-SUFFIX,hiwms.com,DIRECT
+  - DOMAIN-SUFFIX,hkchat.app,DIRECT
+  - DOMAIN-SUFFIX,hnchasing.com,DIRECT
+  - DOMAIN-SUFFIX,hnxzctec.com,DIRECT
+  - DOMAIN-SUFFIX,hongxingdl.com,DIRECT
+  - DOMAIN-SUFFIX,hongxingdl.love,DIRECT
+  - DOMAIN-SUFFIX,hprtupgrade.com,DIRECT
+  - DOMAIN-SUFFIX,hstbroker.com,DIRECT
+  - DOMAIN-SUFFIX,hszq6.com,DIRECT
+  - DOMAIN-SUFFIX,htkgsx.com,DIRECT
+  - DOMAIN-SUFFIX,hub.crdz.gq,DIRECT
+  - DOMAIN-SUFFIX,hub.gitmirror.com,DIRECT
+  - DOMAIN-SUFFIX,hub.rat.dev,DIRECT
+  - DOMAIN-SUFFIX,hub.xdark.top,DIRECT
+  - DOMAIN-SUFFIX,huikao8.com,DIRECT
+  - DOMAIN-SUFFIX,hutaoyun.top,DIRECT
+  - DOMAIN-SUFFIX,hwbim.com,DIRECT
+  - DOMAIN-SUFFIX,hwjianmo.com,DIRECT
+  - DOMAIN-SUFFIX,hwwlyz.com,DIRECT
+  - DOMAIN-SUFFIX,hwzuku.com,DIRECT
+  - DOMAIN-SUFFIX,hybiome.com,DIRECT
+  - DOMAIN-SUFFIX,hzlawyer.net,DIRECT
+  - DOMAIN-SUFFIX,hzqsn.com,DIRECT
+  - DOMAIN-SUFFIX,ibnjl.shop,DIRECT
+  - DOMAIN-SUFFIX,icvcs.com,DIRECT
+  - DOMAIN-SUFFIX,idazhe.net,DIRECT
+  - DOMAIN-SUFFIX,idsduf.com,DIRECT
+  - DOMAIN-SUFFIX,ifconfig.co,DIRECT
+  - DOMAIN-SUFFIX,ifengmap.com,DIRECT
+  - DOMAIN-SUFFIX,ifish7.com,DIRECT
+  - DOMAIN-SUFFIX,igpsport.com,DIRECT
+  - DOMAIN-SUFFIX,ijingyi.com,DIRECT
+  - DOMAIN-SUFFIX,ilucky.net,DIRECT
+  - DOMAIN-SUFFIX,imacos.top,DIRECT
+  - DOMAIN-SUFFIX,immortalwrt.org,DIRECT
+  - DOMAIN-SUFFIX,indeedpower.com,DIRECT
+  - DOMAIN-SUFFIX,inetlab.top,DIRECT
+  - DOMAIN-SUFFIX,infini-fantasy.com,DIRECT
+  - DOMAIN-SUFFIX,iosgujian.com,DIRECT
+  - DOMAIN-SUFFIX,iot889.com,DIRECT
+  - DOMAIN-SUFFIX,iotrix.net,DIRECT
+  - DOMAIN-SUFFIX,ip159.com,DIRECT
+  - DOMAIN-SUFFIX,ip6.seeip.org,DIRECT
+  - DOMAIN-SUFFIX,ipapi.co,DIRECT
+  - DOMAIN-SUFFIX,iposl.com,DIRECT
+  - DOMAIN-SUFFIX,ipshu.com,DIRECT
+  - DOMAIN-SUFFIX,istoreos.com,DIRECT
+  - DOMAIN-SUFFIX,itptg.com,DIRECT
+  - DOMAIN-SUFFIX,jduoduo.com,DIRECT
+  - DOMAIN-SUFFIX,jfjt.cc,DIRECT
+  - DOMAIN-SUFFIX,jh96095.com,DIRECT
+  - DOMAIN-SUFFIX,jiangningwater.com,DIRECT
+  - DOMAIN-SUFFIX,jiaoyanyun.com,DIRECT
+  - DOMAIN-SUFFIX,jieyoutsg.com,DIRECT
+  - DOMAIN-SUFFIX,jiliuwang.net,DIRECT
+  - DOMAIN-SUFFIX,jingheiot.com,DIRECT
+  - DOMAIN-SUFFIX,jinzanzan.com,DIRECT
+  - DOMAIN-SUFFIX,jiqw.com,DIRECT
+  - DOMAIN-SUFFIX,jjzyy.org,DIRECT
+  - DOMAIN-SUFFIX,jsdelivr.com,DIRECT
+  - DOMAIN-SUFFIX,jsdelivr.net,DIRECT
+  - DOMAIN-SUFFIX,jsj.top,DIRECT
+  - DOMAIN-SUFFIX,julebu.co,DIRECT
+  - DOMAIN-SUFFIX,jxjktzjt.com,DIRECT
